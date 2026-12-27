@@ -1,12 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ease, identityWords, reveal, sceneEntrance, sceneRest, sceneExit, identityRest,
+  ease, identityWords, reveal, sceneEntrance, sceneRest, sceneExit, identityRest, identityEntrance,
 } from '../../animations/openingVariants.js';
 
 function SceneFrame({ children, first = false, identity = false }) {
   return (
     <motion.div className="scene-frame"
-      initial={first ? false : sceneEntrance}
+      initial={first ? false : identity ? identityEntrance : sceneEntrance}
       animate={identity ? identityRest : sceneRest}
       exit={sceneExit}
     >

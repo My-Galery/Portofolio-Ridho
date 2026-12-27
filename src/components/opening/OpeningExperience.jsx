@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { morphEase, openingDuration, smooth, timeline } from '../../animations/openingVariants.js';
+import { animate, motion, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion';
+import { inkLevel, morphEase, openingDuration, paperLevel, smooth, timeline } from '../../animations/openingVariants.js';
 import OpeningTypography from './OpeningTypography.jsx';
 import SkipIntro from './SkipIntro.jsx';
 
@@ -9,10 +9,34 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
   const [flight, setFlight] = useState(null);
   const [lightText, setLightText] = useState(false);
   const lightTextRef = useRef(false);
+  const level = useMotionValue(paperLevel);
+  const veil = useMotionValue(1);
+  const darkOpacity = useTransform(level, (v) => (paperLevel - v) / (paperLevel - inkLevel));
+  const visibleLevel = useTransform([level, veil], ([v, alpha]) => paperLevel + (v - paperLevel) * alpha);
+  useMotionValueEvent(visibleLevel, 'change', (v) => {
+    // Switch the foreground at the luminance boundary, without fading the text.
+    const next = v < 118;
+    if (next !== lightTextRef.current) {
+      lightTextRef.current = next;
+      setLightText(next);
+    }
+  });
   const identityRef = useRef(null);
   const skipRef = useRef(null);
   const scene = timeline[step].scene;
   const morphing = scene === 'morph';
+  const dark = timeline[step].tone === 'dark';
+  useLayoutEffect(() => {
+    const duration = morphing ? 1.45 : dark ? 0.4 : 0.5;
+    const colorAnimation = animate(level, dark ? inkLevel : paperLevel, { duration, ease: smooth });
+    const veilAnimation = animate(veil, morphing ? 0 : 1, { duration: morphing ? 1.55 : 0, ease: smooth });
+    return () => { colorAnimation.stop(); veilAnimation.stop(); };
+  }, [level, veil, dark, morphing]);
+
+  useLayoutEffect(() => {
+    // A throttled tab can jump directly to the name scene.
+    if (scene === 'identity' && level.get() > 80) level.set(inkLevel);
+  }, [scene, level]);
 
   useEffect(() => {
     onStart();
@@ -76,40 +100,13 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
     return () => window.removeEventListener('resize', finishOnResize);
   }, [morphing, onFinish]);
 
-  const dark = timeline[step].tone === 'dark';
-  function updateContrast(values) {
-    const color = values.backgroundColor;
-    if (typeof color !== 'string') return;
-    const hex = color.match(/^#([\da-f]{6})$/i);
-    const rgb = color.match(/^rgba?\(([^)]+)\)/i);
-    const channels = hex
-      ? [0, 2, 4].map((offset) => parseInt(hex[1].slice(offset, offset + 2), 16))
-      : rgb?.[1].split(',').map(Number);
-    const resolved = channels ?? (color.includes('--ink') ? [10, 10, 10] :
-      color.includes('--paper') ? [250, 250, 250] : null);
-    if (!resolved || resolved.length < 3) return;
-    const opacity = (typeof values.opacity === 'number' ? values.opacity : 1) * (resolved[3] ?? 1);
-    const visibleChannels = resolved.slice(0, 3).map((channel) => channel * opacity + 250 * (1 - opacity));
-    const [r, g, b] = visibleChannels.map((channel) => {
-      const value = channel / 255;
-      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-    });
-    const next = 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18;
-    if (next !== lightTextRef.current) {
-      lightTextRef.current = next;
-      setLightText(next);
-    }
-  }
   return (
     <div className="opening-layer">
-      <motion.div className="opening-background" aria-hidden="true"
-        initial={{ backgroundColor: 'var(--paper)', opacity: 1 }}
-        animate={{ backgroundColor: dark ? 'var(--ink)' : 'var(--paper)', opacity: morphing ? 0 : 1 }}
-        onUpdate={updateContrast}
-        transition={{ duration: morphing ? 1.1 : 0.62, ease: smooth }}
-      />
+      <motion.div className="opening-background" aria-hidden="true" style={{ opacity: veil }}>
+        <motion.div className="opening-background-tone" style={{ opacity: darkOpacity }} />
+      </motion.div>
       {!flight && (
-        <div className={`opening-content ${lightText ? 'on-dark' : ''}`}>
+        <div className={`opening-content ${scene === 'identity' || lightText ? 'on-dark' : ''}`}>
           <OpeningTypography scene={morphing ? 'identity' : scene} identityRef={identityRef} />
         </div>
       )}
@@ -125,7 +122,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
           transition={word.exit
             ? { duration: 0.45, ease: smooth }
             : {
-              duration: 1.35, delay: word.text === 'AGUSTIAN' ? 0.08 : 0, ease: morphEase,
+              duration: 1.75, delay: word.text === 'AGUSTIAN' ? 0.06 : 0, ease: morphEase,
             }}
         >{word.text}</motion.div>
       ))}

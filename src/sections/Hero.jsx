@@ -18,7 +18,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
     <div className="hero" id="home" tabIndex={-1} inert={opening && !morphing ? true : undefined}>
       <motion.header className="hero-header"
         initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -10 }}
-        transition={{ duration: morphing ? 0.5 : 0, delay: morphing ? 0.35 : 0, ease }}>
+        transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 0.75 : 0, ease }}>
         <a className="hero-brand" href="#home" aria-label="Ridho, home">RIDHO.</a>
         <nav aria-label="Navigasi utama">
           <a className="hero-nav-link" href="#home" aria-current="page">Home</a>
@@ -28,7 +28,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
         <div className="hero-heading-wrap">
           <motion.p className="hero-kicker" initial={false}
             animate={{ opacity: visible ? 1 : 0 }}
-            transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 0.6 : 0, ease }}>
+            transition={{ duration: morphing ? 0.4 : 0, delay: morphing ? 0.95 : 0, ease }}>
             PORTFOLIO
           </motion.p>
           <h1 ref={titleRef} tabIndex={-1} className="hero-title display-name"
@@ -39,11 +39,11 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
         </div>
         <motion.div className="hero-details" id="introduction" initial={false}
           animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12 }}
-          transition={{ duration: morphing ? 0.48 : 0, delay: morphing ? 0.75 : 0, ease }}>
+          transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 1.15 : 0, ease }}>
           <p>Halo, saya Ridho Agustian. Selamat datang di portofolio saya.</p>
           <motion.button type="button" className="hero-action" onClick={copyName}
             initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 8 }}
-            transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 1.1 : 0, ease }}>
+            transition={{ duration: morphing ? 0.3 : 0, delay: morphing ? 1.5 : 0, ease }}>
             {copyStatus === 'copied' ? 'Nama disalin' : copyStatus === 'failed' ? 'Gagal menyalin' : 'Salin nama'}
             {copyStatus === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
           </motion.button>

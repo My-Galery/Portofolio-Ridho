@@ -105,6 +105,7 @@ a:focus-visible, button:focus-visible, h1:focus-visible {
   color: var(--ink);
 }
 .opening-background { position: absolute; inset: 0; background: var(--paper); }
+.opening-background-tone { position: absolute; inset: 0; background: var(--ink); }
 .opening-content {
   position: absolute;
   inset: 0;

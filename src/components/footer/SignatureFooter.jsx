@@ -10,20 +10,6 @@ import './signature-footer.css';
 const socialIcons = { Instagram };
 const letters = ['R', 'I', 'D', 'H', 'O'];
 
-function IdentityMark({ onClick }) {
-  return (
-    <button className="signature-mark" type="button" onClick={onClick} aria-label="Kembali ke atas" title="Kembali ke atas">
-      <svg viewBox="0 0 80 80" aria-hidden="true" fill="none">
-        <path d="M24 19 10 40l14 21M56 19l14 21-14 21" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <path className="signature-nib" d="m40 13 13 30-13 19-13-19 13-30Z" fill="currentColor" />
-        <path d="M40 29v12" stroke="var(--signature-lime)" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="40" cy="44" r="4" fill="var(--signature-lime)" />
-        <rect x="35" y="60" width="10" height="10" rx="2" fill="currentColor" />
-      </svg>
-    </button>
-  );
-}
-
 export default function SignatureFooter({ inert = false }) {
   const panelRef = useRef(null);
   const inView = useInView(panelRef, { amount: 0.15, once: true });
@@ -53,10 +39,7 @@ export default function SignatureFooter({ inert = false }) {
           </div>
         </div>
         <div className="signature-stage">
-          <div className="signature-tools">
-            <IdentityMark onClick={backToTop} />
-            <FloatingStickers active={inView} reducedMotion={reducedMotion} />
-          </div>
+          <FloatingStickers active={inView} reducedMotion={reducedMotion} />
           <motion.div className="signature-word display-name" role="img" aria-label="RIDHO" initial={reducedMotion ? false : 'hidden'}
             animate={inView || reducedMotion ? 'visible' : 'hidden'}
             variants={{ visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.045 } }, hidden: {} }}>

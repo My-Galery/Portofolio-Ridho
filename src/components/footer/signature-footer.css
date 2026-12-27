@@ -3,7 +3,6 @@
   --signature-cream: #f7f8f4;
   --signature-ink: #171a1c;
   --signature-lime: #c8f169;
-  --signature-coral: #ff9b71;
   padding: clamp(0.75rem, 1.5vw, 1.5rem);
   background: var(--signature-cream);
   color: var(--signature-ink);
@@ -19,7 +18,7 @@
   color: var(--signature-cream);
 }
 
-.signature-panel-header, .signature-tools, .signature-footer-bottom {
+.signature-panel-header, .signature-footer-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +35,6 @@
   line-height: 1.3;
   text-transform: uppercase;
 }
-
 .signature-label span + span { font-weight: 500; letter-spacing: 0.05em; }
 .signature-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .signature-social, .back-to-top {
@@ -57,71 +55,59 @@
   color: var(--signature-blue);
   transform: translateY(-3px);
 }
-.signature-panel :focus-visible { outline: 2px solid var(--signature-lime); outline-offset: 4px; }
-
-.signature-stage { padding-top: clamp(1.5rem, 3vw, 3.5rem); }
-.signature-tools { align-items: center; gap: clamp(1rem, 4vw, 5rem); }
-.signature-mark {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: clamp(4.5rem, 8vw, 8rem);
-  aspect-ratio: 1;
-  border: 2px solid var(--signature-ink);
-  border-radius: 25%;
-  background: var(--signature-lime);
-  color: var(--signature-ink);
-  box-shadow: 4px 5px 0 var(--signature-ink);
-  transform: rotate(-7deg);
-  transition: transform 350ms cubic-bezier(.2, 1.4, .3, 1);
-  cursor: pointer;
-}
-.signature-mark svg { width: 75%; height: 75%; }
-.signature-nib { transform-origin: 40px 43px; transition: transform 350ms cubic-bezier(.2, 1.4, .3, 1); }
-.signature-mark:hover, .signature-mark:focus-visible { transform: rotate(2deg) scale(1.05); }
-.signature-mark:hover .signature-nib, .signature-mark:focus-visible .signature-nib { transform: rotate(-12deg); }
+.signature-panel :focus-visible { outline: 3px solid var(--signature-lime); outline-offset: 4px; }
 
 .signature-stickers {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(0.6rem, 1.6vw, 1.5rem);
+  --field-height: clamp(240px, 24vw, 360px);
+  --logo-size: clamp(60px, 6.2vw, 92px);
+  position: relative;
+  isolation: isolate;
+  height: var(--field-height);
+  margin-top: clamp(1rem, 2vw, 2rem);
 }
-.signature-sticker-slot { display: grid; place-items: center; min-width: 0; }
-.signature-sticker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  width: 100%;
-  max-width: 7.5rem;
-  min-height: clamp(4.5rem, 7vw, 7rem);
-  padding: 0.5rem 0.2rem;
-  border: 2px solid var(--signature-ink);
+.signature-logo {
+  --tile-size: calc(var(--logo-size) * var(--size-factor, 1));
+  --position-x: var(--logo-x);
+  --position-y: var(--logo-y);
+  position: absolute;
+  left: clamp(calc(var(--tile-size) / 2 + 8px), var(--position-x), calc(100% - var(--tile-size) / 2 - 8px));
+  top: clamp(calc(var(--tile-size) / 2 + 8px), var(--position-y), calc(100% - var(--tile-size) / 2 - 8px));
+  translate: -50% -50%;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  display: block;
+  padding: 0;
+  border: 0;
   border-radius: 22%;
-  background: var(--signature-cream);
-  color: var(--signature-ink);
-  box-shadow: 3px 4px 0 var(--signature-ink);
-  font-size: clamp(0.75rem, 1vw, 0.9rem);
-  font-weight: 700;
+  background: transparent;
   cursor: grab;
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
 }
-.signature-sticker:active { cursor: grabbing; }
-.signature-sticker-1 .signature-sticker, .signature-sticker-4 .signature-sticker { background: var(--signature-coral); border-radius: 50%; }
-.signature-sticker-2 .signature-sticker, .signature-sticker-5 .signature-sticker { background: var(--signature-lime); }
-.signature-sticker-slot:nth-child(odd) { rotate: -5deg; }
-.signature-sticker-slot:nth-child(even) { rotate: 5deg; }
-.signature-sticker-slot:nth-child(3n) { translate: 0 0.5rem; }
+.signature-logo:active { cursor: grabbing; }
+.signature-logo-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 17%;
+  border: 2px solid var(--signature-ink);
+  border-radius: inherit;
+  background: var(--signature-cream);
+  box-shadow: 3px 4px 0 var(--signature-ink);
+  pointer-events: none;
+}
+.signature-logo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.signature-logo-0, .signature-logo-7, .signature-logo-10 { --size-factor: 1.08; }
+.signature-logo-2, .signature-logo-5, .signature-logo-8 { --size-factor: 0.9; }
+.signature-logo-1, .signature-logo-4, .signature-logo-9 { border-radius: 50%; }
 
 .signature-word {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-top: clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(0.75rem, 2vw, 2rem);
   font-size: min(29cqw, 32rem);
   line-height: 0.8;
   letter-spacing: -0.075em;
@@ -130,30 +116,30 @@
 }
 .signature-letter-mask { display: block; overflow: hidden; padding-block: 0.04em 0.055em; }
 .signature-letter { display: block; transform-origin: bottom center; }
-
 .signature-footer-bottom { padding: 1rem var(--gutter) 0.25rem; font-size: 0.9rem; }
 .footer-divider { padding-inline: 0.35rem; }
 .back-to-top { background: var(--signature-lime); border-color: var(--signature-ink); transition: transform 250ms ease, box-shadow 250ms ease; cursor: pointer; }
 .back-to-top:hover { transform: translateY(-2px); box-shadow: 2px 3px 0 var(--signature-ink); }
 
 @media (max-width: 900px) {
-  .signature-tools { gap: 1.5rem; }
-  .signature-stickers { gap: 0.65rem; }
-  .signature-sticker svg { width: 22px; height: 22px; }
+  .signature-stickers { --field-height: 310px; --logo-size: clamp(56px, 8vw, 72px); }
+  .signature-logo {
+    --position-x: var(--tablet-x);
+    --position-y: var(--tablet-y);
+  }
 }
 @media (max-width: 640px) {
   .signature-panel { padding: 1rem 1rem 0; }
   .signature-panel-header { align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; }
-  .signature-tools { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-  .signature-mark { width: 4.25rem; margin-left: 0.35rem; }
-  .signature-stickers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem 0.8rem; }
-  .signature-sticker { min-height: 3.8rem; max-width: 6rem; }
-  .signature-word { font-size: 28cqw; margin-top: 1.25rem; }
+  .signature-stickers { --field-height: clamp(325px, 94vw, 400px); --logo-size: clamp(51px, 16vw, 68px); margin-top: 0.75rem; }
+  .signature-logo {
+    --position-x: var(--mobile-x);
+    --position-y: var(--mobile-y);
+  }
+  .signature-word { font-size: 28cqw; margin-top: 0.75rem; }
   .signature-footer-bottom { padding-inline: 0.25rem; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signature-social, .signature-mark, .signature-nib, .back-to-top { transition: none; }
-  .signature-social:hover, .signature-social:focus-visible, .signature-mark:hover,
-  .signature-mark:focus-visible, .signature-mark:hover .signature-nib,
-  .signature-mark:focus-visible .signature-nib, .back-to-top:hover { transform: none; }
+  .signature-social, .back-to-top { transition: none; }
+  .signature-social:hover, .signature-social:focus-visible, .back-to-top:hover { transform: none; }
 }

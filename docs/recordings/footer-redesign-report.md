@@ -1,40 +1,58 @@
-# Signature Footer Redesign — Portfolio Ridho V2
+# Signature Footer — Interactive Technology Logos
 
-## 1. Observasi referensi
+## Audit dan arah visual
 
-Footer [Eka Wahyu](https://ekawahyu-portofolio.vercel.app/) menampilkan panel biru, wordmark besar di dasar panel, stiker teknologi di atas wordmark, dan tautan sosial di kanan atas. Pada desktop 1440px dan mobile 375px, stiker menyesuaikan susunan dengan lebar panel. Saat panel masuk viewport, bidang muncul lebih dulu, disusul ikon dan huruf. Hover stiker mengangkat dan membesarkan ikon. Tautan sosial berubah warna saat diarahkan. Stiker juga dapat digeser.
+Footer sebelumnya memiliki simbol pen/code dan enam stiker generik dengan batas gerak 14px. Pemeriksaan ulang [footer Eka Wahyu](https://ekawahyu-portofolio.vercel.app/#Contact) menunjukkan panel biru, wordmark besar di dasar, stiker beragam ukuran, reveal saat masuk viewport, serta hover yang mengangkat stiker. Referensi juga mendukung drag dan reset. Komposisi Ridho mempertahankan warna dan wordmark sendiri.
 
-Perubahan saat scroll dan hover diperiksa melalui browser. Durasi referensi tidak diukur dengan rekaman per frame. [Referensi Library](https://chatgpt.com/library/share/libfile_fde3_f-b6767dc3de648191be77bfd95ec39f4c_13ec05f4a0c481919c8f57b8d6dbad6e?account_id=personal&native_sharing=1) meminta login sehingga isi visualnya belum dapat diverifikasi.
+## Perubahan visual
 
-## 2. Adaptasi dan struktur
+Simbol pen/code dan enam stiker lama diganti dengan 12 logo merek berwarna. Logo ditempatkan dalam bidang interaksi dengan posisi awal dan ukuran bervariasi. Header sosial dan wordmark berada di luar bidang drag sehingga tetap dapat dibaca. Desktop memakai dua baris offset, tablet tiga baris, dan mobile empat baris.
 
-Panel memakai shade biru dari arah warna homepage, teks ivory, serta aksen lime dan coral. Label Digital Creative dan tautan Instagram berada di bagian atas. Simbol identitas dan stiker teknologi berada di atas wordmark RIDHO. Baris bawah mempertahankan copyright dinamis dan Back to Top. Pada mobile, stiker disusun tiga kolom dan simbol ditempatkan di atasnya.
+## Daftar dan sumber SVG
 
-## 3. Simbol dan ikon
+| Logo | Aset lokal | Sumber |
+| --- | --- | --- |
+| React | `react.svg` | Devicon `react-original.svg` |
+| Node.js | `nodejs.svg` | Devicon `nodejs-original-wordmark.svg` |
+| Vite | `vite.svg` | Devicon `vitejs-original.svg` |
+| JavaScript | `javascript.svg` | Devicon `javascript-original.svg` |
+| HTML5 | `html5.svg` | Devicon `html5-original.svg` |
+| Tailwind CSS | `tailwindcss.svg` | Devicon `tailwindcss-original.svg` |
+| Visual Studio Code | `vscode.svg` | Devicon `vscode-original.svg` |
+| Adobe Illustrator | `illustrator.svg` | Devicon `illustrator-original.svg` |
+| Adobe Photoshop | `photoshop.svg` | Devicon `photoshop-original.svg` |
+| CorelDRAW | `coreldraw.svg` | Simple Icons `coreldraw.svg` |
+| Canva | `canva.svg` | Devicon `canva-original.svg` |
+| Figma | `figma.svg` | Devicon `figma-original.svg` |
 
-Simbol SVG orisinal menggabungkan kurung kode dan ujung pena dengan titik vektor. Simbol juga mengembalikan pengguna ke atas. Stiker berlabel HTML, CSS, JavaScript, React, Vite, dan Tailwind CSS memakai simbol generik Lucide. Teknologi tersebut terlihat pada sumber dan konfigurasi proyek. Tidak ada aset logo merek resmi di direktori aset proyek, sehingga ikon generik digunakan dan tidak diklaim sebagai logo resmi.
+Semua aset berada di `public/assets/footer-logos/`. Sumber Devicon dipatok pada [revisi ini](https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons) dan CorelDRAW pada [revisi Simple Icons ini](https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/icons/coreldraw.svg). Aset berasal dari koleksi ikon pihak ketiga yang mereproduksi identitas merek. Lisensi koleksi dan disclaimer disertakan di direktori aset. Hak merek tetap pada pemiliknya.
 
-## 4. Motion dan interaksi
+## Drag dan reset
 
-Wordmark masuk per huruf dengan stagger 45ms. Stiker masuk bertahap selama 550ms dengan selang 55ms. Hover memberi skala pada stiker, rotasi ringan pada simbol, dan perubahan warna pada tautan sosial. Stiker dapat digeser dalam batas 14px, dipindahkan dengan tombol panah, atau diatur ulang dengan menekan tombolnya. Reduced Motion menampilkan konten langsung dan menonaktifkan gerakan dekoratif.
+Setiap logo menyimpan transform sendiri. Framer Motion membatasi drag berdasarkan ukuran tile dan bidang interaksi, tanpa momentum. Pengukuran diperbarui ketika bidang berubah ukuran. Logo yang dipilih naik ke atas selama drag dan tetap di posisi terakhir setelah dilepas.
 
-## 5. File yang diubah
+Double-click atau double-tap mengembalikan satu logo ke posisi awal responsif dengan transisi 450ms. Enter dan Space melakukan reset yang sama. Tombol panah memindahkan logo yang fokus dalam batas bidang. Touch hanya mengambil gestur pada tile, sehingga area kosong tetap dapat dipakai untuk scroll.
+
+## Motion
+
+Hover memutar sedikit dan memperbesar permukaan tile selama 280ms. Saat drag, rotasi kembali ke nol dan skala berubah ringan. Setelah dilepas, tile kembali ke gaya hover atau normal. Reveal logo bertahap dan stagger wordmark tetap tersedia. Reduced Motion menghilangkan transform dekoratif serta mempercepat reset ke posisi awal.
+
+## File
 
 - `src/components/footer/SignatureFooter.jsx`
 - `src/components/footer/FloatingStickers.jsx`
-- `src/components/footer/signature-footer.css` (baru)
-- `src/styles/index.css` (menghapus aturan footer lama)
-- `docs/recordings/footer-redesign-report.md` (baru)
+- `src/components/footer/signature-footer.css`
+- `public/assets/footer-logos/` beserta lisensi sumber
+- `docs/recordings/footer-redesign-report.md`
 
-Opening, Hero, data sosial, dan dependency tidak diubah.
+Opening, Hero, sistem warna global, social links, copyright, dan Back to Top tidak diubah.
 
-## 6. Validasi
+## Pengujian
 
-- `npm run build` berhasil dan `git diff --check` lulus.
-- Build diuji pada Chrome headless dengan viewport 1440×900, 768×1024, 375×812, 320×700, dan 667×375. Tidak ditemukan overflow horizontal atau runtime exception.
-- Frame awal, tengah, dan akhir reveal diperiksa secara visual. Hover menghasilkan skala 1,1; drag mempertahankan posisi setelah dilepas, dan tombol panah menggeser stiker. Back to Top dan Reduced Motion diuji.
-- Tautan Instagram tetap `https://instagram.com/galeryoftrue`. Pemeriksaan eksternal tidak dapat memastikan halaman tujuan karena akses Instagram dibatasi. URL tidak diganti.
+Production build berhasil. Pada Chrome headless, seluruh 12 SVG dimuat. Drag dan double-click diuji pada masing-masing logo. Batas tepi, reset keyboard, perpindahan dengan tombol panah, hover sebelum dan sesudah drag, serta drag dan double-tap melalui emulasi touch berhasil. Reduced Motion diuji dengan transform dekoratif nonaktif. Tidak ada runtime exception yang terdeteksi.
 
-## 7. Batas evaluasi
+Viewport 1440×900, 768×1024, 375×812, 320×700, dan 667×375 diperiksa. Tidak ditemukan overflow horizontal atau tumpang tindih pada susunan awal. Tampilan desktop dan mobile diperiksa melalui screenshot production preview.
 
-Pengujian memakai emulasi Chromium. Perilaku sentuhan pada perangkat fisik dan akses profil Instagram perlu diperiksa langsung. Referensi Library masih memerlukan screenshot atau akses yang tersedia untuk perbandingan visual tambahan.
+## Batas evaluasi
+
+Touch diuji dengan emulasi Chromium. Perangkat fisik masih perlu diperiksa untuk rasa gestur. Pengguna dapat sengaja menumpuk dua logo saat drag. Posisi hasil drag dipertahankan selama halaman aktif dan kembali ke susunan awal saat reload.

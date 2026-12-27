@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ease, smooth, timeline } from '../../animations/openingVariants.js';
+import { morphEase, openingDuration, smooth, timeline } from '../../animations/openingVariants.js';
 import OpeningTypography from './OpeningTypography.jsx';
 import SkipIntro from './SkipIntro.jsx';
 
@@ -23,7 +23,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
     const start = performance.now();
     const update = () => {
       const elapsed = performance.now() - start;
-      if (elapsed >= 6000) {
+      if (elapsed >= openingDuration) {
         onFinish(document.activeElement === skipRef.current);
         return;
       }
@@ -34,7 +34,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
       setStep(index);
     };
     const timers = [...timeline.slice(1).map(({ at }) => window.setTimeout(update, at)),
-      window.setTimeout(update, 6000)];
+      window.setTimeout(update, openingDuration)];
     document.addEventListener('visibilitychange', update);
     return () => {
       timers.forEach(window.clearTimeout);
@@ -44,25 +44,37 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
 
   useLayoutEffect(() => {
     if (!morphing) return;
-    const sources = identityRef.current?.querySelectorAll('.text-mask');
-    if (sources?.length === 2 && heroWords.current[0] && heroWords.current[1]) {
+    const sources = identityRef.current?.querySelectorAll('.mask-content');
+    if (sources?.length === 3 && heroWords.current[0] && heroWords.current[1]) {
       const words = Array.from(sources, (source, index) => {
         const from = source.getBoundingClientRect();
-        const to = heroWords.current[index].getBoundingClientRect();
+        const to = index > 0 ? heroWords.current[index - 1].getBoundingClientRect() : null;
         const style = getComputedStyle(source);
         return {
-          text: index === 0 ? 'RIDHO' : 'AGUSTIAN',
+          text: ['AHMAD', 'RIDHO', 'AGUSTIAN'][index],
+          exit: index === 0,
           left: from.left, top: from.top, width: from.width,
           fontSize: style.fontSize, lineHeight: style.lineHeight,
           letterSpacing: style.letterSpacing,
-          x: to.left - from.left, y: to.top - from.top,
-          scale: to.width / Math.max(from.width, 1),
+          x: to ? to.left - from.left : -from.width * 0.04,
+          y: to ? to.top - from.top : -from.height * 0.4,
+          scale: to ? to.width / Math.max(from.width, 1) : 1,
         };
       });
       setFlight(words);
+      onMorph();
+    } else {
+      // A delayed render may have skipped the identity scene entirely.
+      onFinish();
     }
-    onMorph();
-  }, [morphing, heroWords, onMorph]);
+  }, [morphing, heroWords, onMorph, onFinish]);
+
+  useEffect(() => {
+    if (!morphing) return;
+    const finishOnResize = () => onFinish();
+    window.addEventListener('resize', finishOnResize);
+    return () => window.removeEventListener('resize', finishOnResize);
+  }, [morphing, onFinish]);
 
   const dark = timeline[step].tone === 'dark';
   function updateContrast(values) {
@@ -72,17 +84,13 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
     const rgb = color.match(/^rgba?\(([^)]+)\)/i);
     const channels = hex
       ? [0, 2, 4].map((offset) => parseInt(hex[1].slice(offset, offset + 2), 16))
-      : rgb?.[1].split(',').slice(0, 3).map(Number);
-    if (!channels && color.includes('var(')) {
-      const next = color.includes('--ink');
-      if (next !== lightTextRef.current) {
-        lightTextRef.current = next;
-        setLightText(next);
-      }
-      return;
-    }
-    if (!channels || channels.length < 3) return;
-    const [r, g, b] = channels.map((channel) => {
+      : rgb?.[1].split(',').map(Number);
+    const resolved = channels ?? (color.includes('--ink') ? [10, 10, 10] :
+      color.includes('--paper') ? [250, 250, 250] : null);
+    if (!resolved || resolved.length < 3) return;
+    const opacity = (typeof values.opacity === 'number' ? values.opacity : 1) * (resolved[3] ?? 1);
+    const visibleChannels = resolved.slice(0, 3).map((channel) => channel * opacity + 250 * (1 - opacity));
+    const [r, g, b] = visibleChannels.map((channel) => {
       const value = channel / 255;
       return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
     });
@@ -95,28 +103,30 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
   return (
     <div className="opening-layer">
       <motion.div className="opening-background" aria-hidden="true"
+        initial={{ backgroundColor: 'var(--paper)', opacity: 1 }}
         animate={{ backgroundColor: dark ? 'var(--ink)' : 'var(--paper)', opacity: morphing ? 0 : 1 }}
         onUpdate={updateContrast}
-        transition={{ duration: morphing ? 0.8 : 0.55, ease: smooth }}
+        transition={{ duration: morphing ? 1.1 : 0.62, ease: smooth }}
       />
-      {!morphing && (
+      {!flight && (
         <div className={`opening-content ${lightText ? 'on-dark' : ''}`}>
-          <OpeningTypography scene={scene} identityRef={identityRef} />
-        </div>
-      )}
-      {morphing && !flight && (
-        <div className="opening-content on-dark">
-          <OpeningTypography scene="identityFull" identityRef={identityRef} />
+          <OpeningTypography scene={morphing ? 'identity' : scene} identityRef={identityRef} />
         </div>
       )}
       {flight?.map((word) => (
         <motion.div key={word.text} aria-hidden="true" className="flying-word display-name"
           style={{ left: word.left, top: word.top, width: word.width,
             fontSize: word.fontSize, lineHeight: word.lineHeight,
-            letterSpacing: word.letterSpacing, transformOrigin: 'top left' }}
-          initial={{ x: 0, y: 0, scale: 1, color: 'var(--paper)' }}
-          animate={{ x: word.x, y: word.y, scale: word.scale, color: 'var(--ink)' }}
-          transition={{ duration: 0.8, ease }}
+            letterSpacing: word.letterSpacing, transformOrigin: 'top left',
+            color: lightText ? 'var(--paper)' : 'var(--ink)' }}
+          initial={{ x: 0, y: 0, scale: 1 }}
+          animate={{ x: word.x, y: word.y, scale: word.scale,
+            opacity: word.exit ? 0 : 1 }}
+          transition={word.exit
+            ? { duration: 0.45, ease: smooth }
+            : {
+              duration: 1.35, delay: word.text === 'AGUSTIAN' ? 0.08 : 0, ease: morphEase,
+            }}
         >{word.text}</motion.div>
       ))}
       <SkipIntro onSkip={() => onFinish(true)} buttonRef={skipRef} />

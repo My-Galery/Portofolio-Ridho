@@ -1,6 +1,8 @@
 # Portfolio Ridho V2
 
-Fondasi proyek portofolio terpisah. Halaman sengaja belum menampilkan konten.
+Portfolio Ridho V2 menggunakan React, Vite, Tailwind CSS, Framer Motion, dan Lucide React.
+
+Opening berdurasi sekitar enam detik dan tampil sekali per sesi tab browser. Tombol Skip Intro membuka Hero langsung. Jika preferensi reduced motion aktif, Hero langsung tersedia tanpa opening. Jika opening mengalami error, Hero tetap ditampilkan.
 
 ## Menjalankan
 
@@ -32,4 +34,4 @@ npm run preview
 - `src/utils` untuk fungsi bantu.
 - `docs/asset-inventory.md` mencatat aset lama tanpa memindahkannya.
 
-Direktori yang masih kosong disimpan dengan berkas `.gitkeep`. Framer Motion dan Lucide React tersedia untuk tahap berikutnya dan belum digunakan dalam tampilan.
+Direktori yang masih kosong disimpan dengan berkas `.gitkeep`. Opening berada di `src/components/opening`, dengan timeline di `src/animations/openingVariants.js`. Hero dan opening memakai token warna serta tipografi bersama di `src/styles/index.css`.

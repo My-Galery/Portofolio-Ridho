@@ -4,7 +4,7 @@ import { inkLevel, morphEase, openingDuration, paperLevel, smooth, timeline } fr
 import OpeningTypography from './OpeningTypography.jsx';
 import SkipIntro from './SkipIntro.jsx';
 
-export default function OpeningExperience({ heroWords, reducedMotion, onStart, onMorph, onFinish }) {
+export default function OpeningExperience({ heroWords, reducedMotion, heroDestination, onMorph, onFinish }) {
   const [step, setStep] = useState(0);
   const [flight, setFlight] = useState(null);
   const [lightText, setLightText] = useState(false);
@@ -29,9 +29,13 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
   useLayoutEffect(() => {
     const duration = morphing ? 1.45 : dark ? 0.4 : 0.5;
     const colorAnimation = animate(level, dark ? inkLevel : paperLevel, { duration, ease: smooth });
-    const veilAnimation = animate(veil, morphing ? 0 : 1, { duration: morphing ? 1.55 : 0, ease: smooth });
+    const veilAnimation = animate(veil, morphing ? 0 : 1, {
+      duration: morphing ? (heroDestination ? 1.55 : 0.35) : 0,
+      delay: morphing && !heroDestination ? 1.6 : 0,
+      ease: smooth,
+    });
     return () => { colorAnimation.stop(); veilAnimation.stop(); };
-  }, [level, veil, dark, morphing]);
+  }, [level, veil, dark, morphing, heroDestination]);
 
   useLayoutEffect(() => {
     // A throttled tab can jump directly to the name scene.
@@ -39,7 +43,6 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
   }, [scene, level]);
 
   useEffect(() => {
-    onStart();
     if (reducedMotion) {
       onFinish();
       return;
@@ -64,7 +67,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
       timers.forEach(window.clearTimeout);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [onStart, onFinish, reducedMotion]);
+  }, [onFinish, reducedMotion]);
 
   useLayoutEffect(() => {
     if (!morphing) return;
@@ -75,6 +78,8 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
         const target = heroWords.current[0].getBoundingClientRect();
         const isHeadline = index === 1;
         const isLastName = index === 2;
+        const targetTop = heroDestination ? target.top
+          : Math.max(0, Math.min(window.innerHeight - target.height, target.top + window.scrollY));
         const style = getComputedStyle(source);
         return {
           text: ['AHMAD', 'RIDHO', 'AGUSTIAN'][index],
@@ -83,7 +88,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
           fontSize: style.fontSize, lineHeight: style.lineHeight,
           letterSpacing: style.letterSpacing,
           x: isHeadline ? target.left - from.left : isLastName ? (target.left - from.left) * 0.3 : -from.width * 0.04,
-          y: isHeadline ? target.top - from.top : isLastName ? (target.top - from.top) * 0.3 : -from.height * 0.4,
+          y: isHeadline ? targetTop - from.top : isLastName ? (targetTop - from.top) * 0.3 : -from.height * 0.4,
           scale: isHeadline ? target.width / Math.max(from.width, 1) : isLastName ? 0.94 : 1,
         };
       });
@@ -93,7 +98,7 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
       // A delayed render may have skipped the identity scene entirely.
       onFinish();
     }
-  }, [morphing, heroWords, onMorph, onFinish]);
+  }, [morphing, heroWords, heroDestination, onMorph, onFinish]);
 
   useEffect(() => {
     if (!morphing) return;
@@ -120,11 +125,12 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
             color: lightText ? 'var(--paper)' : 'var(--ink)' }}
           initial={{ x: 0, y: 0, scale: 1 }}
           animate={{ x: word.x, y: word.y, scale: word.scale,
-            opacity: word.exit ? 0 : 1 }}
+            opacity: word.exit ? 0 : heroDestination ? 1 : [1, 1, 0] }}
           transition={word.exit
             ? { duration: word.text === 'AGUSTIAN' ? 0.65 : 0.45, ease: smooth }
             : {
               duration: 1.75, ease: morphEase,
+              ...(!heroDestination && { opacity: { duration: 1.75, times: [0, 0.8, 1], ease: smooth } }),
             }}
         >{word.text}</motion.div>
       ))}

@@ -1,25 +1,37 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import OpeningExperience from './components/opening/OpeningExperience.jsx';
 import OpeningBoundary from './components/opening/OpeningBoundary.jsx';
 import Hero from './sections/Hero.jsx';
 import SignatureFooter from './components/footer/SignatureFooter.jsx';
-import { useOpeningSession } from './hooks/useOpeningSession.js';
+import { useScrollRestoration } from './hooks/useScrollRestoration.js';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference.js';
 
-export default function App() {
+export default function App({ initialLocation }) {
   const reducedMotion = useReducedMotionPreference();
-  const session = useOpeningSession();
-  const [opening, setOpening] = useState(() => !session.seen && !reducedMotion);
+  const restoreInitial = useScrollRestoration(initialLocation);
+  const [opening, setOpening] = useState(() => !reducedMotion);
   const [morphing, setMorphing] = useState(false);
+  const [heroDestination, setHeroDestination] = useState(true);
+  const heroDestinationRef = useRef(true);
   const heroWords = useRef([]);
   const heroTitle = useRef(null);
   const startMorph = useCallback(() => setMorphing(true), []);
 
+  useLayoutEffect(() => {
+    const rect = heroWords.current[0]?.getBoundingClientRect();
+    const visible = !rect || (rect.bottom > 0 && rect.top < window.innerHeight);
+    heroDestinationRef.current = visible;
+    setHeroDestination(visible);
+  }, []);
+
   const finish = useCallback((focusHero = false) => {
+    restoreInitial();
     setOpening(false);
     setMorphing(false);
-    if (focusHero) requestAnimationFrame(() => heroTitle.current?.focus({ preventScroll: true }));
-  }, []);
+    if (focusHero && heroDestinationRef.current) {
+      requestAnimationFrame(() => heroTitle.current?.focus({ preventScroll: true }));
+    }
+  }, [restoreInitial]);
 
   useEffect(() => {
     if (!opening) return;
@@ -27,21 +39,36 @@ export default function App() {
       if (event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault();
         finish(true);
+      } else if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
       }
     }
+    const preventScroll = (event) => event.preventDefault();
     window.addEventListener('keydown', handleIntroShortcut);
-    return () => window.removeEventListener('keydown', handleIntroShortcut);
+    window.addEventListener('wheel', preventScroll, { passive: false });
+    window.addEventListener('touchmove', preventScroll, { passive: false });
+    return () => {
+      window.removeEventListener('keydown', handleIntroShortcut);
+      window.removeEventListener('wheel', preventScroll);
+      window.removeEventListener('touchmove', preventScroll);
+    };
   }, [opening, finish]);
+
+  useEffect(() => {
+    if (reducedMotion && opening) finish();
+  }, [reducedMotion, opening, finish]);
 
   return (
     <>
-      <Hero
-        wordsRef={heroWords}
-        titleRef={heroTitle}
-        opening={opening}
-        morphing={morphing}
-      />
-      <SignatureFooter inert={opening} />
+      <div inert={opening}>
+        <Hero
+          wordsRef={heroWords}
+          titleRef={heroTitle}
+          opening={opening && heroDestination}
+          morphing={morphing && heroDestination}
+        />
+        <SignatureFooter inert={opening} />
+      </div>
       {opening && (
         <span className="sr-only" role="status">Tekan Escape untuk melewati intro.</span>
       )}
@@ -50,7 +77,7 @@ export default function App() {
           <OpeningExperience
             heroWords={heroWords}
             reducedMotion={reducedMotion}
-            onStart={session.markSeen}
+            heroDestination={heroDestination}
             onMorph={startMorph}
             onFinish={finish}
           />

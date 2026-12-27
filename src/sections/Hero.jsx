@@ -15,7 +15,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
     }
   }
   return (
-    <div className="hero" id="home" inert={opening && !morphing ? true : undefined}>
+    <div className="hero" id="home" tabIndex={-1} inert={opening && !morphing ? true : undefined}>
       <motion.header className="hero-header"
         initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -10 }}
         transition={{ duration: 0.5, delay: morphing ? 0.18 : 0, ease }}>

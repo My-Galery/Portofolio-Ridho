@@ -2,6 +2,8 @@
 
 Portfolio Ridho V2 menggunakan React, Vite, Tailwind CSS, Framer Motion, dan Lucide React.
 
+Signature Footer berada di `src/components/footer`. Tautan sosial dikonfigurasi di `src/data/socialLinks.js`. URL Instagram diambil dari konfigurasi portofolio lama dan masih perlu dikonfirmasi pemiliknya. Tautan GitHub dan LinkedIn lama mengarah ke beranda layanan sehingga tidak disertakan.
+
 Opening berdurasi sekitar enam detik dan tampil sekali per sesi tab browser. Tombol Skip Intro membuka Hero langsung. Jika preferensi reduced motion aktif, Hero langsung tersedia tanpa opening. Jika opening mengalami error, Hero tetap ditampilkan.
 
 ## Menjalankan

@@ -4,6 +4,7 @@
 :root {
   --paper: #fafafa;
   --ink: #0a0a0a;
+  --accent: #d9f45b;
   --display-font: "Arial Black", Arial, Helvetica, sans-serif;
   --gutter: clamp(1.25rem, 6vw, 6rem);
   color: var(--ink);
@@ -183,4 +184,132 @@ a:focus-visible, button:focus-visible, h1:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+.signature-footer {
+  padding: 0 var(--gutter) clamp(1.5rem, 4vw, 4rem);
+  color: var(--ink);
+  background: var(--paper);
+}
+.signature-panel {
+  container-type: inline-size;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: clamp(1.75rem, 4vw, 4rem);
+  background: var(--accent);
+  padding: clamp(1.25rem, 3.5vw, 3.5rem);
+  padding-bottom: clamp(1rem, 2vw, 2rem);
+}
+.signature-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+.signature-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: clamp(0.65rem, 1.05vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.signature-label span + span { font-weight: 500; letter-spacing: 0.08em; }
+.signature-socials { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.signature-social, .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.signature-social { background: var(--ink); color: var(--paper); }
+.signature-social:focus-visible { outline-color: var(--ink); }
+.signature-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(
+    clamp(16rem, 35vw, 34rem),
+    calc(min(27cqw, 32rem) * 0.85 + 2 * clamp(2.75rem, 5.2vw, 5.5rem) + 2rem)
+  );
+  isolation: isolate;
+}
+.signature-word {
+  position: relative;
+  z-index: 1;
+  font-size: min(27cqw, 32rem);
+  line-height: 0.85;
+  white-space: nowrap;
+  padding-right: 0.075em;
+}
+.signature-stickers { position: absolute; inset: 0; }
+.sticker-position {
+  position: absolute;
+  width: clamp(2.75rem, 5.2vw, 5.5rem);
+  aspect-ratio: 1;
+  transform: rotate(var(--tilt));
+}
+.sticker-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.sticker-face svg { width: 54%; height: 54%; }
+.sticker-square, .sticker-round {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.sticker-square { border-radius: 24%; }
+.sticker-round { border-radius: 50%; }
+.sticker-plain svg { width: 72%; height: 72%; }
+.sticker-code { top: 2%; left: 8%; --tilt: -14deg; }
+.sticker-pen { top: 0; left: 37%; --tilt: 12deg; width: clamp(2.5rem, 4.4vw, 4.5rem); }
+.sticker-sparkles { top: 1%; right: 12%; --tilt: 15deg; width: clamp(2.5rem, 4.5vw, 4.5rem); }
+.sticker-terminal { bottom: 1%; left: 13%; --tilt: 10deg; }
+.sticker-pointer { bottom: 0; left: 42%; --tilt: -12deg; width: clamp(2.5rem, 4.5vw, 4.5rem); }
+.sticker-browser { bottom: 1%; right: 18%; --tilt: -10deg; }
+.sticker-braces { top: 2%; right: 32%; --tilt: -9deg; width: clamp(2.25rem, 3.5vw, 3.5rem); }
+.sticker-heart { bottom: 0; right: 2%; --tilt: 14deg; width: clamp(2.25rem, 3.7vw, 3.8rem); }
+.signature-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+  font-size: 0.9rem;
+}
+.footer-divider { padding-inline: 0.35rem; color: var(--color-neutral-500); }
+.back-to-top:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 640px) {
+  .signature-panel { padding: 1.25rem; }
+  .signature-panel-header { flex-wrap: wrap; }
+  .signature-stage { min-height: 15rem; }
+  .signature-word { font-size: 31cqw; }
+  .sticker-braces, .sticker-pen { display: none; }
+  .sticker-code { left: 3%; }
+  .sticker-sparkles { right: 4%; }
+  .sticker-terminal { left: 3%; }
+  .sticker-pointer { left: 39%; }
+  .sticker-browser { right: 8%; }
+  .sticker-heart { display: none; }
+  .signature-footer-bottom { flex-wrap: wrap; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .signature-stage { min-height: 13rem; }
 }

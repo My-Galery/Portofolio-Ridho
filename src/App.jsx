@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import OpeningExperience from './components/opening/OpeningExperience.jsx';
 import OpeningBoundary from './components/opening/OpeningBoundary.jsx';
 import Hero from './sections/Hero.jsx';
+import SignatureFooter from './components/footer/SignatureFooter.jsx';
 import { useOpeningSession } from './hooks/useOpeningSession.js';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference.js';
 
@@ -28,6 +29,7 @@ export default function App() {
         opening={opening}
         morphing={morphing}
       />
+      <SignatureFooter inert={opening} />
       {opening && (
         <OpeningBoundary onError={() => finish()}>
           <OpeningExperience

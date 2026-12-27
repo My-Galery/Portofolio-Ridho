@@ -12,9 +12,11 @@ export default function AboutPortrait() {
   const [active, setActive] = useState(false);
   const [failed, setFailed] = useState({});
   const original = !failed.original && aboutImages.original;
-  const illustration = !failed.illustration && aboutImages.illustration;
+  const ironMan = !failed.ironMan && aboutImages.ironMan;
+  const illustration = !failed.illustration && (ironMan || aboutImages.illustration);
   const canPreview = Boolean(original && illustration);
-  const transition = { duration: reducedMotion ? 0 : 0.55, ease };
+  const transition = { duration: reducedMotion ? 0 : ironMan ? 0.85 : 0.55, ease };
+  const illustrationName = ironMan ? 'Iron Man' : 'ilustrasi pop-art';
 
   function imageFailed(key) {
     setFailed((previous) => ({ ...previous, [key]: true }));
@@ -40,7 +42,7 @@ export default function AboutPortrait() {
       <div className="about-art">
         <CollageBackground />
         <button type="button" className="about-portrait-trigger" disabled={!canPreview}
-          aria-label={`${aboutContent.portraitAlt} — tampilkan ilustrasi pop-art`} aria-pressed={canPreview && active}
+          aria-label={`${aboutContent.portraitAlt} — tampilkan ${illustrationName}`} aria-pressed={canPreview && active}
           onPointerDown={(event) => { pointerType.current = event.pointerType; }}
           onPointerEnter={(event) => { if (canPreview && event.pointerType === 'mouse') setActive(true); }}
           onPointerLeave={(event) => { if (event.pointerType === 'mouse') setActive(false); }}
@@ -51,8 +53,11 @@ export default function AboutPortrait() {
               <motion.img src={original} alt={aboutContent.portraitAlt} draggable="false" onError={() => imageFailed('original')}
                 animate={{ opacity: active && canPreview ? 0 : 1, filter: active && canPreview ? 'saturate(1.5) contrast(1.12)' : 'saturate(1) contrast(1)' }}
                 transition={transition} />
-              {illustration && <motion.img src={illustration} alt="" draggable="false" onError={() => imageFailed('illustration')}
-                animate={{ opacity: active && canPreview ? 1 : 0 }} transition={transition} />}
+              {illustration && <motion.img src={illustration} alt="" draggable="false" initial={false}
+                onError={() => imageFailed(ironMan ? 'ironMan' : 'illustration')}
+                animate={{ opacity: active && canPreview ? 1 : 0,
+                  ...(ironMan && { clipPath: active && canPreview ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }) }}
+                transition={transition} />}
             </motion.span>
           ) : (
             <span className="about-portrait-placeholder"><ImagePlus size={36} strokeWidth={1.5} aria-hidden="true" />
@@ -63,7 +68,7 @@ export default function AboutPortrait() {
         <CollageForeground active={active && canPreview} reducedMotion={reducedMotion} />
       </div>
       <figcaption className="about-portrait-caption">
-        <span>{canPreview ? (active ? 'Ilustrasi pop-art' : 'Foto asli') : 'Portrait'}</span>
+        <span>{canPreview ? (active ? (ironMan ? 'Iron Man' : 'Ilustrasi pop-art') : 'Foto asli') : 'Portrait'}</span>
         <span>{canPreview ? 'Arahkan atau tekan untuk berganti' : 'Tambahkan aset portrait'}</span>
       </figcaption>
     </motion.figure>

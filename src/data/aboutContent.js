@@ -17,4 +17,5 @@ const portraitFiles = import.meta.glob('/public/images/about/portrait-*.webp', {
 export const aboutImages = {
   original: portraitFiles['/public/images/about/portrait-original.webp'] ?? null,
   illustration: portraitFiles['/public/images/about/portrait-pop-art.webp'] ?? null,
+  ironMan: portraitFiles['/public/images/about/portrait-iron-man.webp'] ?? null,
 };

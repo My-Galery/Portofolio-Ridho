@@ -3,9 +3,11 @@ import { motion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { ease } from '../animations/openingVariants.js';
 import HeroArtwork from '../components/homepage/HeroArtwork.jsx';
+import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
 
 export default function Hero({ wordsRef, titleRef, opening, morphing }) {
   const visible = !opening || morphing;
+  const reducedMotion = useReducedMotionPreference();
   const [copyStatus, setCopyStatus] = useState('');
   async function copyName() {
     try {
@@ -16,7 +18,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
     }
   }
   return (
-    <div className="hero" id="home" tabIndex={-1} inert={opening && !morphing ? true : undefined}>
+    <div className={`hero${!opening ? ' hero-ready' : ''}`} id="home" tabIndex={-1} inert={opening && !morphing ? true : undefined}>
       <motion.header className="hero-header"
         initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -10 }}
         transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 0.75 : 0, ease }}>
@@ -35,16 +37,19 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
               PORTFOLIO
             </motion.p>
             <div className="hero-word-wrap">
-              <h1 ref={titleRef} tabIndex={-1} className="hero-title display-name"
+              <h1 ref={titleRef} tabIndex={-1} className="hero-title display-name" data-word="RIDHO" aria-label="RIDHO"
                 style={{ opacity: opening ? 0 : 1 }}>
                 <span ref={(node) => { wordsRef.current[0] = node; }}>RIDHO</span>
               </h1>
+            </div>
+            <div className="hero-type-notes" aria-hidden="true">
+              <span>DESIGN</span><span>CREATIVE</span>
             </div>
           </div>
           <motion.div className="hero-artwork-wrap" initial={false}
             animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.94 }}
             transition={{ duration: morphing ? 0.6 : 0, delay: morphing ? 0.85 : 0, ease }}>
-            <HeroArtwork />
+            <HeroArtwork ready={!opening} reducedMotion={reducedMotion} />
           </motion.div>
         </div>
         <motion.div className="hero-details" initial={false}

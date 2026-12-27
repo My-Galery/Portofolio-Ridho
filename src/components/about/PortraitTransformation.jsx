@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { animate, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ImagePlus } from 'lucide-react';
-import { smooth } from '../../animations/openingVariants.js';
+import { ease, smooth } from '../../animations/openingVariants.js';
 
 export default function PortraitTransformation({ original, illustration, label, active, onActiveChange, reducedMotion, onError }) {
   const button = useRef(null);
@@ -9,16 +9,14 @@ export default function PortraitTransformation({ original, illustration, label, 
   const pointerType = useRef(null);
   const targetX = useMotionValue(0);
   const targetY = useMotionValue(0);
-  const x = useSpring(targetX, { stiffness: 420, damping: 36, mass: 0.5 });
-  const y = useSpring(targetY, { stiffness: 420, damping: 36, mass: 0.5 });
+  const x = useSpring(targetX, { stiffness: 900, damping: 36, mass: 0.3 });
+  const y = useSpring(targetY, { stiffness: 900, damping: 36, mass: 0.3 });
   const radius = useMotionValue(0);
-  const maximum = useMotionValue(1);
-  const progress = useTransform([radius, maximum], ([r, max]) => Math.min(1, r / max));
-  const originalOpacity = useTransform(progress, [0, 0.8, 1], [1, 1, 0]);
-  const overlayOpacity = useTransform(progress, [0, 0.025], [0, 1]);
-  const mask = useTransform([x, y, radius], ([cx, cy, r]) => {
+  const feather = useMotionValue(24);
+  const overlayOpacity = useTransform(radius, [0, 8], [0, 1]);
+  const mask = useTransform([x, y, radius, feather], ([cx, cy, r, f]) => {
     if (r < 1) return 'radial-gradient(circle, transparent, transparent)';
-    return `radial-gradient(circle at ${cx}px ${cy}px, #000 0px, #000 ${Math.max(0, r - 24)}px, transparent ${r}px)`;
+    return `radial-gradient(circle at ${cx}px ${cy}px, #000 0px, #000 ${Math.max(0, r - f)}px, transparent ${r}px)`;
   });
   const canPreview = Boolean(original && illustration);
 
@@ -41,22 +39,22 @@ export default function PortraitTransformation({ original, illustration, label, 
     if (!button.current) return;
     function updateRadius() {
       const rect = button.current.getBoundingClientRect();
-      const max = Math.hypot(rect.width, rect.height) + 32;
-      maximum.set(max);
+      const localRadius = Math.min(rect.width, rect.height) * 0.27;
+      feather.set(Math.max(14, Math.min(36, localRadius * 0.2)));
       animation.current?.stop();
-      const end = active && canPreview ? max : 0;
+      const end = active && canPreview ? localRadius : 0;
       if (reducedMotion) radius.jump(end);
-      else animation.current = animate(radius, end, { duration: active ? 1.05 : 0.75, ease: smooth });
+      else animation.current = animate(radius, end, { duration: active ? 0.42 : 0.5, ease: active ? ease : smooth });
     }
     updateRadius();
     const observer = new ResizeObserver(updateRadius);
     observer.observe(button.current);
     return () => { observer.disconnect(); animation.current?.stop(); };
-  }, [active, canPreview, reducedMotion, maximum, radius]);
+  }, [active, canPreview, reducedMotion, feather, radius]);
 
   function handleClick(event) {
     if (!canPreview || (event.detail > 0 && pointerType.current === 'mouse')) return;
-    if (!active) centerPosition();
+    if (!active && pointerType.current !== 'touch') centerPosition();
     onActiveChange(!active);
   }
 
@@ -71,7 +69,10 @@ export default function PortraitTransformation({ original, illustration, label, 
   return (
     <button ref={button} type="button" className="about-portrait-trigger" disabled={!canPreview}
       aria-label={`${label} — tampilkan ilustrasi`} aria-pressed={canPreview && active}
-      onPointerDown={(event) => { pointerType.current = event.pointerType; }}
+      onPointerDown={(event) => {
+        pointerType.current = event.pointerType;
+        if (event.pointerType === 'touch') positionAt(event.clientX, event.clientY, true);
+      }}
       onPointerEnter={(event) => {
         if (!canPreview || event.pointerType !== 'mouse') return;
         positionAt(event.clientX, event.clientY, true);
@@ -84,11 +85,13 @@ export default function PortraitTransformation({ original, illustration, label, 
       onKeyDown={handleKeyDown} onClick={handleClick}>
       {original ? (
         <span className="about-portrait-images">
-          <motion.img src={original} alt={label} draggable="false" onError={() => onError('original')}
-            style={{ opacity: originalOpacity }} />
-          {illustration && <motion.img src={illustration} alt="" draggable="false" onError={() => onError('illustration')}
-            style={{ opacity: overlayOpacity, maskImage: reducedMotion ? 'none' : mask,
-              WebkitMaskImage: reducedMotion ? 'none' : mask }} />}
+          <img className="about-portrait-original" src={original} alt={label} draggable="false" onError={() => onError('original')}
+            style={{ opacity: reducedMotion && active ? 0 : 1 }} />
+          {illustration && <motion.span className="about-portrait-reveal" aria-hidden="true"
+            style={{ opacity: reducedMotion ? (active ? 1 : 0) : overlayOpacity,
+              maskImage: reducedMotion ? 'none' : mask, WebkitMaskImage: reducedMotion ? 'none' : mask }}>
+            <img className="about-portrait-illustration" src={illustration} alt="" draggable="false" onError={() => onError('illustration')} />
+          </motion.span>}
         </span>
       ) : (
         <span className="about-portrait-placeholder"><ImagePlus size={36} strokeWidth={1.5} aria-hidden="true" />

@@ -47,7 +47,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
             <HeroArtwork />
           </motion.div>
         </div>
-        <motion.div className="hero-details" id="introduction" initial={false}
+        <motion.div className="hero-details" initial={false}
           animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12 }}
           transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 1.15 : 0, ease }}>
           <p>Halo, saya Ridho Agustian. Selamat datang di portofolio saya.</p>

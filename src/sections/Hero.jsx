@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { ease } from '../animations/openingVariants.js';
 import HeroArtwork from '../components/homepage/HeroArtwork.jsx';
+import HeroPlayground from '../components/homepage/HeroPlayground.jsx';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
 
 export default function Hero({ wordsRef, titleRef, opening, morphing }) {
   const visible = !opening || morphing;
   const reducedMotion = useReducedMotionPreference();
+  const mainRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState('');
   async function copyName() {
     try {
@@ -28,7 +30,8 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
           <a className="hero-nav-link" href="#introduction">Perkenalan</a>
         </nav>
       </motion.header>
-      <main className="hero-main">
+      <main className="hero-main" ref={mainRef}>
+        <HeroPlayground surfaceRef={mainRef} ready={!opening} reducedMotion={reducedMotion} />
         <div className="hero-composition">
           <div className="hero-heading-wrap">
             <motion.p className="hero-kicker" initial={false}
@@ -41,6 +44,9 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
                 style={{ opacity: opening ? 0 : 1 }}>
                 <span ref={(node) => { wordsRef.current[0] = node; }}>RIDHO</span>
               </h1>
+              <svg className="hero-word-underline" viewBox="0 0 180 22" aria-hidden="true" fill="none">
+                <path d="M3 14c37-11 74-13 113-7 24 3 40 3 61-2M36 19c43-8 80-8 117-4" />
+              </svg>
             </div>
             <div className="hero-type-notes" aria-hidden="true">
               <span>DESIGN</span><span>CREATIVE</span>

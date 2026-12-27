@@ -39,9 +39,6 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
                 style={{ opacity: opening ? 0 : 1 }}>
                 <span ref={(node) => { wordsRef.current[0] = node; }}>RIDHO</span>
               </h1>
-              {/* The second target lets the existing opening resolve into the single-word title. */}
-              <span className="hero-name-anchor" aria-hidden="true"
-                ref={(node) => { wordsRef.current[1] = node; }} />
             </div>
           </div>
           <motion.div className="hero-artwork-wrap" initial={false}

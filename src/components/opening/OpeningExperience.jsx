@@ -69,20 +69,22 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
   useLayoutEffect(() => {
     if (!morphing) return;
     const sources = identityRef.current?.querySelectorAll('.mask-content');
-    if (sources?.length === 3 && heroWords.current[0] && heroWords.current[1]) {
+    if (sources?.length === 3 && heroWords.current[0]) {
       const words = Array.from(sources, (source, index) => {
         const from = source.getBoundingClientRect();
-        const to = index > 0 ? heroWords.current[index - 1].getBoundingClientRect() : null;
+        const target = heroWords.current[0].getBoundingClientRect();
+        const isHeadline = index === 1;
+        const isLastName = index === 2;
         const style = getComputedStyle(source);
         return {
           text: ['AHMAD', 'RIDHO', 'AGUSTIAN'][index],
-          exit: index === 0,
+          exit: !isHeadline,
           left: from.left, top: from.top, width: from.width,
           fontSize: style.fontSize, lineHeight: style.lineHeight,
           letterSpacing: style.letterSpacing,
-          x: to ? to.left - from.left : -from.width * 0.04,
-          y: to ? to.top - from.top : -from.height * 0.4,
-          scale: to ? to.width / Math.max(from.width, 1) : 1,
+          x: isHeadline ? target.left - from.left : isLastName ? (target.left - from.left) * 0.3 : -from.width * 0.04,
+          y: isHeadline ? target.top - from.top : isLastName ? (target.top - from.top) * 0.3 : -from.height * 0.4,
+          scale: isHeadline ? target.width / Math.max(from.width, 1) : isLastName ? 0.94 : 1,
         };
       });
       setFlight(words);
@@ -120,9 +122,9 @@ export default function OpeningExperience({ heroWords, reducedMotion, onStart, o
           animate={{ x: word.x, y: word.y, scale: word.scale,
             opacity: word.exit ? 0 : 1 }}
           transition={word.exit
-            ? { duration: 0.45, ease: smooth }
+            ? { duration: word.text === 'AGUSTIAN' ? 0.65 : 0.45, ease: smooth }
             : {
-              duration: 1.75, delay: word.text === 'AGUSTIAN' ? 0.06 : 0, ease: morphEase,
+              duration: 1.75, ease: morphEase,
             }}
         >{word.text}</motion.div>
       ))}

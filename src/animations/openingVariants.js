@@ -10,11 +10,11 @@ export const timeline = [
   { at: 0, scene: 'hello', tone: 'light' },
   { at: 1000, scene: 'greeting', tone: 'dark' },
   { at: 2200, scene: 'greetingOut', tone: 'light' },
-  { at: 2450, scene: 'portfolio', tone: 'light' },
-  { at: 2700, scene: 'portfolioFull', tone: 'light' },
+  { at: 2300, scene: 'portfolio', tone: 'light' },
+  { at: 2600, scene: 'portfolioFull', tone: 'light' },
   { at: 3250, scene: 'portfolioFull', tone: 'dark' },
   { at: 3450, scene: 'portfolioOut', tone: 'dark' },
-  { at: 3650, scene: 'identity', tone: 'dark' },
+  { at: 3600, scene: 'identity', tone: 'dark' },
   { at: 5800, scene: 'morph', tone: 'light' },
 ];
 

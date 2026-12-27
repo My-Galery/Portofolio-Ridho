@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import OpeningExperience from './components/opening/OpeningExperience.jsx';
 import OpeningBoundary from './components/opening/OpeningBoundary.jsx';
 import Hero from './sections/Hero.jsx';
@@ -21,6 +21,18 @@ export default function App() {
     if (focusHero) requestAnimationFrame(() => heroTitle.current?.focus({ preventScroll: true }));
   }, []);
 
+  useEffect(() => {
+    if (!opening) return;
+    function handleIntroShortcut(event) {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        finish(true);
+      }
+    }
+    window.addEventListener('keydown', handleIntroShortcut);
+    return () => window.removeEventListener('keydown', handleIntroShortcut);
+  }, [opening, finish]);
+
   return (
     <>
       <Hero
@@ -30,6 +42,9 @@ export default function App() {
         morphing={morphing}
       />
       <SignatureFooter inert={opening} />
+      {opening && (
+        <span className="sr-only" role="status">Tekan Escape untuk melewati intro.</span>
+      )}
       {opening && (
         <OpeningBoundary onError={() => finish()}>
           <OpeningExperience

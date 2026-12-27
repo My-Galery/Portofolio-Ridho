@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { ease } from '../animations/openingVariants.js';
+import HeroArtwork from '../components/homepage/HeroArtwork.jsx';
 
 export default function Hero({ wordsRef, titleRef, opening, morphing }) {
   const visible = !opening || morphing;
@@ -22,20 +23,32 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
         <a className="hero-brand" href="#home" aria-label="Ridho, home">RIDHO.</a>
         <nav aria-label="Navigasi utama">
           <a className="hero-nav-link" href="#home" aria-current="page">Home</a>
+          <a className="hero-nav-link" href="#introduction">Perkenalan</a>
         </nav>
       </motion.header>
       <main className="hero-main">
-        <div className="hero-heading-wrap">
-          <motion.p className="hero-kicker" initial={false}
-            animate={{ opacity: visible ? 1 : 0 }}
-            transition={{ duration: morphing ? 0.4 : 0, delay: morphing ? 0.95 : 0, ease }}>
-            PORTFOLIO
-          </motion.p>
-          <h1 ref={titleRef} tabIndex={-1} className="hero-title display-name"
-            style={{ opacity: opening ? 0 : 1 }}>
-            <span ref={(node) => { wordsRef.current[0] = node; }}>RIDHO</span>
-            <span ref={(node) => { wordsRef.current[1] = node; }}>AGUSTIAN</span>
-          </h1>
+        <div className="hero-composition">
+          <div className="hero-heading-wrap">
+            <motion.p className="hero-kicker" initial={false}
+              animate={{ opacity: visible ? 1 : 0 }}
+              transition={{ duration: morphing ? 0.4 : 0, delay: morphing ? 0.95 : 0, ease }}>
+              PORTFOLIO
+            </motion.p>
+            <div className="hero-word-wrap">
+              <h1 ref={titleRef} tabIndex={-1} className="hero-title display-name"
+                style={{ opacity: opening ? 0 : 1 }}>
+                <span ref={(node) => { wordsRef.current[0] = node; }}>RIDHO</span>
+              </h1>
+              {/* The second target lets the existing opening resolve into the single-word title. */}
+              <span className="hero-name-anchor" aria-hidden="true"
+                ref={(node) => { wordsRef.current[1] = node; }} />
+            </div>
+          </div>
+          <motion.div className="hero-artwork-wrap" initial={false}
+            animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.94 }}
+            transition={{ duration: morphing ? 0.6 : 0, delay: morphing ? 0.85 : 0, ease }}>
+            <HeroArtwork />
+          </motion.div>
         </div>
         <motion.div className="hero-details" id="introduction" initial={false}
           animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12 }}

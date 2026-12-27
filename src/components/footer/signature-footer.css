@@ -9,11 +9,12 @@
 }
 
 .signature-panel {
+  --panel-pad: clamp(1.25rem, 4vw, 5rem);
   container-type: inline-size;
   overflow: hidden;
   position: relative;
   border-radius: clamp(1.1rem, 2.5vw, 2.5rem);
-  padding: clamp(1.25rem, 3vw, 3.5rem) clamp(1.25rem, 4vw, 5rem) 0;
+  padding: clamp(1.25rem, 3vw, 3.5rem) var(--panel-pad) 0;
   background: var(--signature-blue);
   color: var(--signature-cream);
 }
@@ -58,20 +59,22 @@
 .signature-panel :focus-visible { outline: 3px solid var(--signature-lime); outline-offset: 4px; }
 
 .signature-stickers {
-  --field-height: clamp(240px, 24vw, 360px);
+  --field-height: clamp(360px, 35vw, 540px);
   --logo-size: clamp(60px, 6.2vw, 92px);
   position: relative;
   isolation: isolate;
   height: var(--field-height);
   margin-top: clamp(1rem, 2vw, 2rem);
+  margin-inline: calc(-1 * var(--panel-pad));
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
 }
 .signature-logo {
   --tile-size: calc(var(--logo-size) * var(--size-factor, 1));
   --position-x: var(--logo-x);
   --position-y: var(--logo-y);
   position: absolute;
-  left: clamp(calc(var(--tile-size) / 2 + 8px), var(--position-x), calc(100% - var(--tile-size) / 2 - 8px));
-  top: clamp(calc(var(--tile-size) / 2 + 8px), var(--position-y), calc(100% - var(--tile-size) / 2 - 8px));
+  left: clamp(calc(var(--tile-size) / 2 + 16px), var(--position-x), calc(100% - var(--tile-size) / 2 - 16px));
+  top: clamp(calc(var(--tile-size) / 2 + 16px), var(--position-y), calc(100% - var(--tile-size) / 2 - 16px));
   translate: -50% -50%;
   width: var(--tile-size);
   height: var(--tile-size);
@@ -97,18 +100,28 @@
   background: var(--signature-cream);
   box-shadow: 3px 4px 0 var(--signature-ink);
   pointer-events: none;
+  transition: box-shadow 260ms ease;
 }
+.signature-logo:hover .signature-logo-face, .signature-logo:focus-visible .signature-logo-face {
+  box-shadow: 5px 8px 0 var(--signature-ink), 0 12px 18px #171a1c40;
+}
+.signature-logo:active .signature-logo-face { box-shadow: 2px 3px 0 var(--signature-ink); }
 .signature-logo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .signature-logo-0, .signature-logo-7, .signature-logo-10 { --size-factor: 1.08; }
 .signature-logo-2, .signature-logo-5, .signature-logo-8 { --size-factor: 0.9; }
 .signature-logo-1, .signature-logo-4, .signature-logo-9 { border-radius: 50%; }
 
 .signature-word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 1;
+  pointer-events: none;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-top: clamp(0.75rem, 2vw, 2rem);
-  font-size: min(29cqw, 32rem);
+  font-size: min(32cqw, 34rem);
   line-height: 0.8;
   letter-spacing: -0.075em;
   padding-right: 0.075em;
@@ -122,24 +135,25 @@
 .back-to-top:hover { transform: translateY(-2px); box-shadow: 2px 3px 0 var(--signature-ink); }
 
 @media (max-width: 900px) {
-  .signature-stickers { --field-height: 310px; --logo-size: clamp(56px, 8vw, 72px); }
+  .signature-stickers { --field-height: 440px; --logo-size: clamp(56px, 8vw, 72px); }
   .signature-logo {
     --position-x: var(--tablet-x);
     --position-y: var(--tablet-y);
   }
 }
 @media (max-width: 640px) {
-  .signature-panel { padding: 1rem 1rem 0; }
+  .signature-panel { --panel-pad: 1rem; padding: 1rem var(--panel-pad) 0; }
   .signature-panel-header { align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; }
-  .signature-stickers { --field-height: clamp(325px, 94vw, 400px); --logo-size: clamp(51px, 16vw, 68px); margin-top: 0.75rem; }
+  .signature-stickers { --field-height: clamp(400px, 118vw, 460px); --logo-size: clamp(51px, 16vw, 68px); margin-top: 0.75rem; }
   .signature-logo {
     --position-x: var(--mobile-x);
     --position-y: var(--mobile-y);
   }
-  .signature-word { font-size: 28cqw; margin-top: 0.75rem; }
+  .signature-word { font-size: 31cqw; }
   .signature-footer-bottom { padding-inline: 0.25rem; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .signature-logo-face { transition: none; }
   .signature-social, .back-to-top { transition: none; }
   .signature-social:hover, .signature-social:focus-visible, .back-to-top:hover { transform: none; }
 }

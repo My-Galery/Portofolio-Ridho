@@ -6,7 +6,7 @@ Footer sebelumnya memiliki simbol pen/code dan enam stiker generik dengan batas 
 
 ## Perubahan visual
 
-Simbol pen/code dan enam stiker lama diganti dengan 12 logo merek berwarna. Logo ditempatkan dalam bidang interaksi dengan posisi awal dan ukuran bervariasi. Header sosial dan wordmark berada di luar bidang drag sehingga tetap dapat dibaca. Desktop memakai dua baris offset, tablet tiga baris, dan mobile empat baris.
+Wordmark RIDHO kini berada di tengah bidang interaksi. Dua belas logo mengelilingi dan sebagian melintasi tepi huruf dengan ukuran dan rotasi ringan yang bervariasi. Posisi awal diatur tersendiri untuk desktop, tablet, dan mobile. Header sosial tetap berada di luar bidang drag. Wordmark tidak menangkap input pointer sehingga logo dapat melewatinya.
 
 ## Daftar dan sumber SVG
 
@@ -35,7 +35,7 @@ Double-click atau double-tap mengembalikan satu logo ke posisi awal responsif de
 
 ## Motion
 
-Hover memutar sedikit dan memperbesar permukaan tile selama 280ms. Saat drag, rotasi kembali ke nol dan skala berubah ringan. Setelah dilepas, tile kembali ke gaya hover atau normal. Reveal logo bertahap dan stagger wordmark tetap tersedia. Reduced Motion menghilangkan transform dekoratif serta mempercepat reset ke posisi awal.
+Hover mengangkat tile 4px, memperbesar hingga 1,1 kali, dan memutar bergantian hingga 7 derajat dengan spring. Bayangan memperjelas kedalaman. Transform hover diterapkan pada permukaan tile sehingga posisi drag tetap terpisah. Saat drag, tile berada di layer tertinggi. Reveal logo bertahap dan stagger wordmark tetap tersedia. Reduced Motion menghilangkan transform dekoratif serta mempercepat reset ke posisi awal.
 
 ## File
 
@@ -49,9 +49,9 @@ Opening, Hero, sistem warna global, social links, copyright, dan Back to Top tid
 
 ## Pengujian
 
-Production build berhasil. Pada Chrome headless, seluruh 12 SVG dimuat. Drag dan double-click diuji pada masing-masing logo. Batas tepi, reset keyboard, perpindahan dengan tombol panah, hover sebelum dan sesudah drag, serta drag dan double-tap melalui emulasi touch berhasil. Reduced Motion diuji dengan transform dekoratif nonaktif. Tidak ada runtime exception yang terdeteksi.
+Production build berhasil. Pada Chrome headless, seluruh 12 SVG dimuat. Drag dan double-click diuji pada masing-masing logo. Batas tepi, reset keyboard, perpindahan dengan tombol panah, hover sebelum dan sesudah drag, serta drag dan double-tap melalui emulasi touch berhasil. Drag melintasi wordmark dan layer foreground juga diuji. Reduced Motion diuji dengan transform dekoratif nonaktif. Tidak ada runtime exception yang terdeteksi.
 
-Viewport 1440×900, 768×1024, 375×812, 320×700, dan 667×375 diperiksa. Tidak ditemukan overflow horizontal atau tumpang tindih pada susunan awal. Tampilan desktop dan mobile diperiksa melalui screenshot production preview.
+Viewport 1440×900, 768×1024, 375×812, 320×700, dan 667×375 diperiksa. Tidak ditemukan overflow horizontal atau tumpang tindih antartile pada susunan awal. Overlap dengan wordmark disengaja. Tampilan desktop dan mobile diperiksa melalui screenshot production preview.
 
 ## Batas evaluasi
 

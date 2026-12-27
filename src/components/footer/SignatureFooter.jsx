@@ -38,8 +38,7 @@ export default function SignatureFooter({ inert = false }) {
             })}
           </div>
         </div>
-        <div className="signature-stage">
-          <FloatingStickers active={inView} reducedMotion={reducedMotion} />
+        <FloatingStickers active={inView} reducedMotion={reducedMotion}>
           <motion.div className="signature-word display-name" role="img" aria-label="RIDHO" initial={reducedMotion ? false : 'hidden'}
             animate={inView || reducedMotion ? 'visible' : 'hidden'}
             variants={{ visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.045 } }, hidden: {} }}>
@@ -52,7 +51,7 @@ export default function SignatureFooter({ inert = false }) {
               </span>
             ))}
           </motion.div>
-        </div>
+        </FloatingStickers>
       </div>
       <div className="signature-footer-bottom">
         <p>© {new Date().getFullYear()} Ridho <span className="footer-divider">/</span> Personal Portfolio</p>

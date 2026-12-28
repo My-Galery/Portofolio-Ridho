@@ -1,0 +1,11 @@
+/* Class diulang agar menang atas warna kartu di sections.css. */
+.archive .archive-logo.archive-logo { position: relative; }
+.archive .archive-logo.archive-logo[data-logo] { background-color: #fff; }
+.archive .archive-logo.archive-logo img {
+  position: absolute;
+  inset: 0.4rem;
+  width: calc(100% - 0.8rem);
+  height: calc(100% - 0.8rem);
+  object-fit: contain;
+  background: transparent;
+}

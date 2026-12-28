@@ -5,26 +5,62 @@ import { aboutContent } from './aboutContent.js';
 export const siteContent = {
   nav: { brand: 'RIDHO.', home: 'Home', about: 'About', introduction: 'Perkenalan', experience: 'Experience', education: 'Education', portfolio: 'Portfolio' },
   home: {
-    greeting: 'Halo, saya Ridho Agustian.',
+    greeting: 'Halo, saya Ridho.',
     name: 'RIDHO',
-    fullName: 'Ridho Agustian',
+    fullName: 'Ahmad Ridho Agustian',
     role: 'PORTFOLIO',
-    description: 'Selamat datang di portofolio saya.',
+    description: 'Siswa SMK jurusan Desain Komunikasi Visual.',
     badges: ['DESIGN', 'CREATIVE'],
     decorativeText: 'DEVELOPMENT',
-    cta: { primary: 'Salin nama', copied: 'Nama disalin', failed: 'Gagal menyalin', secondary: 'Lihat Experience' },
+    cta: { primary: 'Salin nama', copied: 'Nama disalin', failed: 'Gagal menyalin', secondary: 'Experience' },
   },
   // Teks About tetap diedit di aboutContent.js (tidak diubah).
   about: aboutContent,
   experience: {
     title: 'Experience',
-    subtitle: 'Arsip karier. Semua isian di bawah masih contoh.',
+    subtitle: '',
     responsibilitiesLabel: 'Kontribusi',
     items: [
-      { logo: '', initials: 'EO', company: 'Example Organization', position: 'Example Position', period: '2024–2025', location: 'Example City',
-        description: 'Dummy description untuk peran ini.', responsibilities: ['Example responsibility 1', 'Example responsibility 2'] },
-      { logo: '', initials: 'EC', company: 'Example Community', position: 'Example Volunteer', period: '2023–2024', location: 'Example City',
-        description: 'Dummy description untuk peran ini.', responsibilities: ['Example contribution 1', 'Example contribution 2'] },
+      { 
+        logo: '/images/logos/pyx screen.png', 
+        initials: '', 
+        company: 'Pyx Screen', 
+        position: 'Example Position', 
+        period: '1 Bulan', 
+        location: '',
+        description: 'Saya diberi kesempatan untuk Magang di perusahaan ini selama 1 bulan.', 
+        responsibilities: ['Input data', ''] 
+      },
+      { 
+        logo: '/images/logos/Logo Aqil Solution.png', 
+        initials: '', 
+        company: 'Aqil Solution', 
+        position: 'Graphic Designer', 
+        period: '8 Bulan', 
+        location: '',
+        description: 'Saya berkesempatan melaksanakan Praktik Kerja Lapangan (PKL) di perusahaan ini selama 8 bulan.', 
+        responsibilities: ['Membuat Desain Feed Instagram', 'Membuat Desain Customer'] 
+      },
+      { 
+        logo: '/images/logos/dicoding.png', 
+        initials: '', 
+        company: 'Dicoding x Dbs Foundation', 
+        position: 'Fullstack Web Developer', 
+        period: '5 Bulan', 
+        location: '',
+        description: 'Saya mengikuti program codingcamp dari dicoding x dbs foundation selama 5 bulan.', 
+        responsibilities: ['Mempelajari Dasar Pemrograman', 'Membuat Website tugas akhir'] 
+      },
+      { 
+        logo: '/images/logos/dicoding.png', 
+        initials: '', 
+        company: 'Dicoding x Dbs Foundation', 
+        position: 'AI Engineer', 
+        period: '5 Bulan', 
+        location: '',
+        description: 'Saya mengikuti program codingcamp dari dicoding x dbs foundation selama 5 bulan.', 
+        responsibilities: ['Example contribution 1', ''] 
+      },
     ],
   },
   portfolio: {
@@ -35,10 +71,26 @@ export const siteContent = {
   },
   education: {
     title: 'Education',
-    subtitle: 'Arsip belajar. Semua isian di bawah masih contoh.',
+    subtitle: '',
     items: [
-      { logo: '', initials: 'ES', institution: 'Example School', major: 'Example Major', period: '2021–2024', location: 'Example City', description: 'Dummy description pendidikan.' },
-      { logo: '', initials: 'EA', institution: 'Example Academy', major: 'Example Course', period: '2024–2025', location: 'Example City', description: 'Dummy description pelatihan.' },
+      {
+        logo: '/images/logos/SMKN49.png',
+        initials: '',
+        institution: 'SMKN 49 Jakarta',
+        major: 'Desain Komunikasi Visual',
+        period: '2024–2027',
+        location: 'Kecamatan Cilincing, Kota Administrasi Jakarta Utara, DKI Jakarta 14150',
+        description: ''
+      },
+      {
+        logo: '/images/logos/SMPN279.png',
+        initials: '',
+        institution: 'SMPN 279 Jakarta',
+        major: '',
+        period: '2021–2024',
+        location: 'Kecamatan Koja, Kota Administrasi Jakarta Utara, DKI Jakarta 14270',
+        description: ''
+      },
     ],
   },
 };

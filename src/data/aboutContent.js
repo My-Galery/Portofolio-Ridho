@@ -1,11 +1,11 @@
 // Edit these fields in VS Code to update the About section.
 export const aboutContent = {
-  label: 'ABOUT / 02',
-  headline: 'Tentang Saya.',
-  description: 'Tulis deskripsi singkat tentang diri Anda di sini.',
-  categoriesLabel: 'Kategori',
-  categories: ['Kategori 01', 'Kategori 02', 'Kategori 03'],
-  portraitAlt: 'Potret Ridho',
+  label: 'ABOUT',
+  headline: 'Tentang Saya',
+  description: 'Siswa SMK jurusan Desain Komunikasi Visual yang memiliki minat di bidang FullStack Web Developer. Saya memiliki pengetahuan dan pengalaman dibidang desain grafis dan pengembangan web. Saya selalu berusaha untuk terus belajar dan mengembangkan keterampilan saya dalam bidang ini.',
+  categoriesLabel: 'Keahlian',
+  categories: ['Desain Grafis', 'UI/UX Design', 'FullStack Web Developer'],
+  portraitAlt: 'Ridho',
 };
 
 // Add the two transparent, identically framed WebP files to public/images/about/.

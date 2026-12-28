@@ -1,5 +1,7 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
+import { siteContent } from '../../data/siteContent.js';
+
 export default function HeroArtwork({ ready, reducedMotion }) {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -40,7 +42,7 @@ export default function HeroArtwork({ ready, reducedMotion }) {
         <path d="m292 73 7 0m-3.5-3.5v7" stroke="var(--home-ink)" strokeWidth="2.5" strokeLinecap="round" />
         <circle cx="309" cy="249" r="5" fill="var(--home-coral)" stroke="var(--home-ink)" strokeWidth="2" />
       </motion.svg>
-      <span className="hero-artwork-caption">DEVELOPMENT</span>
+      <span className="hero-artwork-caption">{siteContent.home.decorativeText}</span>
     </div>
   );
 }

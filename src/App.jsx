@@ -3,6 +3,12 @@ import OpeningExperience from './components/opening/OpeningExperience.jsx';
 import OpeningBoundary from './components/opening/OpeningBoundary.jsx';
 import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
+import Experience from './sections/Experience.jsx';
+import Education from './sections/Education.jsx';
+import { FloatingNav } from './components/navigation/SiteNav.jsx';
+import './styles/sections.css';
+import ScrollTransition from './components/transition/ScrollTransition.jsx';
+import Portfolio from './sections/Portfolio.jsx';
 import SignatureFooter from './components/footer/SignatureFooter.jsx';
 import { useScrollRestoration } from './hooks/useScrollRestoration.js';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference.js';
@@ -69,6 +75,11 @@ export default function App({ initialLocation }) {
           morphing={morphing && heroDestination}
         />
         <About />
+        <Experience />
+        <Education />
+        <ScrollTransition />
+        <Portfolio />
+        <FloatingNav />
         <SignatureFooter inert={opening} />
       </div>
       {opening && (

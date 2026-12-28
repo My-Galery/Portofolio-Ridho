@@ -123,10 +123,27 @@
   background: transparent;
   color: var(--about-ink);
   cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .about-portrait-trigger:disabled { cursor: default; }
 .about-portrait-trigger:focus-visible { outline: 3px solid var(--about-ink); outline-offset: 4px; }
-.about-portrait-images { position: absolute; inset: 0; display: block; }
+/* Sedikit lebih lebar dari tombol agar lengan armor tidak terpotong. */
+.about-portrait-images { position: absolute; inset: 0 -4%; display: block; isolation: isolate; }
+.about-portrait-layer { position: absolute; inset: 0; display: block; }
+/* plus-lighter membuat tepi kedua mask menyatu tanpa tembus pandang. */
+.about-portrait-reveal { mix-blend-mode: plus-lighter; }
+/* Bingkai berasio sama dengan foto asli (632 x 808), acuan posisi Iron Man. */
+.about-portrait-stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  height: 100%;
+  aspect-ratio: 632 / 808;
+  transform: translateX(-50%);
+}
 .about-portrait-images img {
   position: absolute;
   inset: 0;
@@ -135,6 +152,18 @@
   object-fit: contain;
   object-position: center bottom;
   pointer-events: none;
+}
+/* Kalibrasi kepala: skala 1,36x; geser left/top di sini bila aset diganti. */
+.about-portrait-images .about-portrait-illustration[data-aligned='true'] {
+  inset: auto;
+  left: -17.6%;
+  top: -0.75%;
+  width: 120.5%;
+  max-width: none;
+  height: auto;
+  /* Pasangan gradasi bawah pada mask foto asli (PortraitTransformation.jsx). */
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+  mask-image: linear-gradient(#000 82%, transparent);
 }
 .about-portrait-placeholder {
   display: flex;

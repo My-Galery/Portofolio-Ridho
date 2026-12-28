@@ -27,7 +27,7 @@ export default function AboutPortrait() {
       transition={{ duration: reducedMotion ? 0 : 0.7, ease }}>
       <div className="about-art">
         <CollageBackground />
-        <PortraitTransformation original={original} illustration={illustration} label={aboutContent.portraitAlt}
+        <PortraitTransformation original={original} illustration={illustration} aligned={Boolean(ironMan)} label={aboutContent.portraitAlt}
           active={active} onActiveChange={setActive} reducedMotion={reducedMotion} onError={imageFailed} />
         <CollageForeground active={active && canPreview} reducedMotion={reducedMotion} />
       </div>

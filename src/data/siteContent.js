@@ -3,7 +3,7 @@
 import { aboutContent } from './aboutContent.js';
 
 export const siteContent = {
-  nav: { brand: 'RIDHO.', home: 'Home', about: 'About', introduction: 'Perkenalan', experience: 'Experience', education: 'Education', portfolio: 'Portfolio' },
+  nav: { brand: 'RIDHO', home: 'Home', about: 'About', introduction: 'Perkenalan', experience: 'Experience', education: 'Education', portfolio: 'Portfolio' },
   home: {
     greeting: 'Halo, saya Ridho.',
     name: 'RIDHO',

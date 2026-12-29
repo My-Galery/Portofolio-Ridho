@@ -1,90 +1,66 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Award, Code2, FileText, Palette } from 'lucide-react';
-import Media, { assetUrl } from '../components/portfolio/Media.jsx';
+import GalleryStage from '../components/gallery/GalleryStage.jsx';
+import DetailOverlay from '../components/gallery/DetailOverlay.jsx';
+import { assetUrl } from '../components/portfolio/Media.jsx';
 import { portfolioContent as content } from '../data/portfolioContent.js';
+import { galleryContent as labels } from '../data/galleryContent.js';
 import { siteContent } from '../data/siteContent.js';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
 import '../styles/portfolio.css';
+import '../styles/gallery.css';
 
-const categories = [
-  { id: 'projects', label: 'Projects', icon: Code2 },
-  { id: 'certificates', label: 'Certificates', icon: Award },
-  { id: 'works', label: 'Karya Pilihan', icon: Palette },
-  { id: 'cv', label: 'CV', icon: FileText },
-];
-
-const detailLabels = {
-  projects: ['Detail Proyek', 'Buka proyek'],
-  certificates: ['Detail Sertifikat', 'Lihat sertifikat'],
-  works: ['Detail Karya', 'Buka karya'],
-};
-
-// Teks kosong atau hanya spasi dianggap tidak ada.
 const text = (value) => String(value ?? '').trim();
-
-function Cards({ type, items }) {
-  if (!items.length) return <p className="pf-empty">Belum ada isi. Tambahkan data di portfolioContent.js.</p>;
-  const [summary, linkLabel] = detailLabels[type];
-  return (
-    <ul className="pf-grid">
-      {items.map((item, i) => {
-        const meta = (type === 'certificates' ? [item.issuer, item.date] : [item.category, item.year]).map(text).filter(Boolean).join(', ');
-        const detail = text(item.detail);
-        const link = text(item.link);
-        const anchor = link && <a href={assetUrl(link)} target="_blank" rel="noreferrer">{linkLabel}</a>;
-        return (
-          <li key={i}>
-            <Media path={item.thumbnail ?? item.image} alt={text(item.title)} className={type === 'certificates' ? 'pf-contain' : ''} />
-            {meta && <small>{meta}</small>}
-            {text(item.title) && <h4>{item.title}</h4>}
-            {text(item.description) && <p>{item.description}</p>}
-            {detail ? <details><summary>{summary}</summary><p>{detail}</p>{anchor}</details> : anchor}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function Cv() {
-  const { file, title, note } = content.cv;
-  if (!file) return <p className="pf-empty">File CV belum tersedia. Isi cv.file di portfolioContent.js.</p>;
-  const href = assetUrl(file);
-  return (
-    <div className="pf-cv">
-      <h4>{title}</h4><p>{note}</p>
-      <a href={href} target="_blank" rel="noreferrer">Baca CV</a>
-      <a href={href} download>Unduh CV</a>
-    </div>
-  );
-}
+const join = (...values) => values.map(text).filter(Boolean).join(', ');
+const toSheet = (prefix, meta) => (data, i) => ({ id: `${prefix}${i}`, data, title: data.title, image: data.thumbnail ?? data.image, meta: meta(data) });
+const certificates = content.certificates.map(toSheet('c', (d) => join(d.issuer, d.date ?? d.year)));
+// Projects dan Karya Pilihan digabung tanpa mengubah datanya.
+const works = [
+  ...content.projects.map(toSheet('p', (d) => join(d.category, d.year))),
+  ...content.works.map(toSheet('w', (d) => join(d.category, d.year))),
+];
+const categories = [...new Set(works.map(({ data }) => text(data.category)).filter(Boolean))];
+const placeholders = (title) => [0, 1, 2].map((i) => ({ id: `empty${i}`, title, meta: 'Placeholder' }));
 
 export default function Portfolio() {
   const reduced = useReducedMotionPreference();
-  const [active, setActive] = useState('projects');
-  const current = categories.find((c) => c.id === active);
+  const [tab, setTab] = useState('certificates');
+  const [filter, setFilter] = useState('');
+  const [open, setOpen] = useState(null);
+  const isWorks = tab === 'works';
+  const all = isWorks ? works : certificates;
+  const shown = isWorks && filter ? works.filter(({ data }) => text(data.category) === filter) : all;
+  const items = all.length ? shown : placeholders(isWorks ? labels.emptyWork : labels.emptyCertificate);
+  const cv = content.cv;
+
   return (
-    <section id="portfolio" className="portfolio" aria-labelledby="portfolio-title">
+    <section id="portfolio" className="portfolio hg" aria-labelledby="portfolio-title">
       <header>
         <h2 id="portfolio-title" className="display-name">{siteContent.portfolio.title}</h2>
-        <p>{content.intro}</p>
+        <p>{content.intro} {labels.hint}</p>
       </header>
-      <div className="pf-layout">
-        <div className="pf-tabs" role="group" aria-label="Kategori portfolio">
-          {categories.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" className={`pf-tab pf-${id}`} aria-pressed={active === id} aria-controls="pf-panel" onClick={() => setActive(id)}>
-              <Icon aria-hidden="true" />
-              <strong>{id === 'cv' ? 'CV' : content[id].length}</strong>
-              <span>{id === 'cv' ? 'Curriculum Vitae' : label}</span>
-            </button>
-          ))}
-        </div>
-        <motion.div key={active} id="pf-panel" className="pf-panel" initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-          <h3>{current.label}</h3>
-          {active === 'cv' ? <Cv /> : <Cards type={active} items={content[active]} />}
-        </motion.div>
+
+      <div className="hg-tabs" data-tab={tab} role="group" aria-label={siteContent.portfolio.title}>
+        {['certificates', 'works'].map((id) => (
+          <button type="button" key={id} aria-pressed={tab === id} onClick={() => { setTab(id); setFilter(''); }}>{labels[id]}</button>
+        ))}
       </div>
+
+      {/* Tinggi baris ini selalu dipesan agar tali tidak bergeser saat pindah kategori. */}
+      <div className="hg-filters" role="group" aria-label={labels.works}>
+        {isWorks && ['', ...categories].map((name) => (
+          <button type="button" key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name || labels.all}</button>
+        ))}
+      </div>
+
+      <GalleryStage viewKey={`${tab}:${filter}`} items={items} reduced={reduced} onOpen={setOpen} />
+
+      <div className="hg-cv">
+        <strong>{cv.title}</strong>
+        {cv.file
+          ? <span><a href={assetUrl(cv.file)} target="_blank" rel="noreferrer">Baca CV</a><a href={assetUrl(cv.file)} download>Unduh CV</a></span>
+          : <span>File CV belum tersedia.</span>}
+      </div>
+      {open && <DetailOverlay item={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }

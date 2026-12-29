@@ -102,17 +102,19 @@ export default function HangingSheet({ index, image, title, meta, reduced, onOpe
   }
 
   return (
-    <li ref={cell} className="hg-cell" data-shown={shown} style={{ '--string': `${[18, 38, 14, 28][index % 4]}px`, '--delay': `${(index % 4) * 90}ms` }}>
+    <li ref={cell} className="hg-cell" data-shown={shown} style={{ '--string': `${[20, 46, 12, 32][index % 4]}px`, '--delay': `${(index % 4) * 90}ms` }}>
       <div ref={swing} className="hg-swing">
         <div className="hg-drop">
           <span className="hg-string" />
-          <svg className="hg-clip" viewBox="0 0 24 46" aria-hidden="true">
-            <path d="M5 4Q5 1 8 1h3v44H7q-3 0-3-3zM13 1h3q3 0 3 3l1 38q0 3-3 3h-4z" />
-            <circle cx="12" cy="19" r="6" />
+          <svg className="hg-clip" viewBox="0 0 52 34" aria-hidden="true">
+            <path className="hg-wire" d="M17 14 26 2l9 12" />
+            <path className="hg-jaw" d="M8 13h36l5 17q1 3-2 3H5q-3 0-2-3z" />
+            <path className="hg-shine" d="M11 18h30" />
           </svg>
           <button type="button" className="hg-paper" aria-disabled={!onOpen} onPointerDown={down} onPointerMove={move}
             onPointerUp={release} onPointerCancel={release} onPointerLeave={leave} onKeyDown={key}
             onClick={(event) => { if ((!moved.current || event.detail === 0) && onOpen) onOpen(); }}>
+            <span className="hg-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             {src && failed !== src
               ? <img src={src} alt="" draggable="false" onError={() => setFailed(src)} />
               : <span className="hg-blank"><ImageOff aria-hidden="true" /></span>}

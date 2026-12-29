@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { musicContent } from '../../data/musicContent.js';
 import { siteContent } from '../../data/siteContent.js';
 
 const sections = ['introduction', 'experience', 'education'];
@@ -22,6 +23,7 @@ export function NavMenu() {
       const portfolio = document.getElementById('portfolio')?.getBoundingClientRect();
       if ((transition && -transition.top >= (transition.height - window.innerHeight) * 0.66)
         || (portfolio && portfolio.top <= window.innerHeight * 0.4)) next = 'portfolio';
+      if (document.getElementById('music')?.getBoundingClientRect().top <= window.innerHeight * 0.4) next = 'music';
       setCurrent(next);
     }
     update();
@@ -58,6 +60,7 @@ export function NavMenu() {
         )}
       </div>
       <a className="hero-nav-link" href="#portfolio" aria-current={current === 'portfolio' ? 'page' : undefined}>{nav.portfolio}</a>
+      <a className="hero-nav-link" href="#music" aria-current={current === 'music' ? 'page' : undefined}>{musicContent.navLabel}</a>
     </nav>
   );
 }

@@ -1,8 +1,8 @@
 import { motion, useTransform } from 'framer-motion';
-import { Award, Code2, FileText, Music2, Play, SkipBack, SkipForward, Trophy } from 'lucide-react';
+import { Award, Code2, FileText, Music2, Palette, Play, SkipBack, SkipForward } from 'lucide-react';
 import { previewMock } from '../../data/previewMock.js';
 
-const icons = [Award, Trophy, FileText];
+const icons = [Award, Palette, FileText];
 
 // Muncul bertahap di antara progress "start" dan "start + 0.07".
 function Panel({ p, start, x = 0, y = 40, className, children }) {
@@ -35,7 +35,7 @@ export default function PreviewMock({ p }) {
           <p><small>{player.badge}</small><strong>{player.title}</strong>{player.artist}</p>
         </div>
         <div className="pm-controls"><SkipBack /><span><Play /></span><SkipForward /></div>
-        <ol>{player.tracks.map(([name, time]) => <li key={name}><span>{name}<small>{player.artist}</small></span>{time}</li>)}</ol>
+        <ol>{player.tracks.map((track, i) => <li key={i}><span>{track.title}<small>{track.artist}</small></span>{track.duration || '–:––'}</li>)}</ol>
       </Panel>
     </>
   );

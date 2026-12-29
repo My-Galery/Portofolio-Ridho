@@ -1,15 +1,19 @@
-// Data CONTOH untuk mockup pada transisi. Bukan data asli; edit di sini.
+// Preview transisi. Semua angka dan lagu dibaca dari portfolioContent.js: edit di sana.
+import { portfolioContent } from './portfolioContent.js';
+
+const { projects, certificates, works, music } = portfolioContent;
+
 export const previewMock = {
-  projects: { value: '6', label: 'Projects' },
+  projects: { value: String(projects.length), label: 'Projects' },
   stats: [
-    { value: '6', label: 'Certificates' },
-    { value: '5', label: 'Awards' },
+    { value: String(certificates.length), label: 'Certificates' },
+    { value: String(works.length), label: 'Karya Pilihan' },
     { value: 'CV', label: 'Curriculum Vitae' },
   ],
   player: {
-    badge: 'Preview contoh',
-    title: 'Playlist Contoh',
-    artist: 'Artis Contoh',
-    tracks: [['Lagu Contoh 01', '03:24'], ['Lagu Contoh 02', '04:10'], ['Lagu Contoh 03', '02:58'], ['Lagu Contoh 04', '03:45'], ['Lagu Contoh 05', '04:02']],
+    badge: 'Preview',
+    title: music.heading,
+    artist: music.tracks[0]?.artist ?? 'Playlist masih kosong',
+    tracks: music.tracks.slice(0, 5),
   },
 };

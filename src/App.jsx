@@ -10,6 +10,7 @@ import './styles/sections.css';
 import ScrollTransition from './components/transition/ScrollTransition.jsx';
 import Portfolio from './sections/Portfolio.jsx';
 import Music from './sections/Music.jsx';
+import Contact from './sections/Contact.jsx';
 import SignatureFooter from './components/footer/SignatureFooter.jsx';
 import { useScrollRestoration } from './hooks/useScrollRestoration.js';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference.js';
@@ -81,6 +82,7 @@ export default function App({ initialLocation }) {
         <ScrollTransition />
         <Portfolio />
         <Music />
+        <Contact />
         <FloatingNav />
         <SignatureFooter inert={opening} />
       </div>

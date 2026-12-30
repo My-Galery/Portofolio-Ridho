@@ -36,10 +36,5 @@
   .contact h2 { font-size: 14.5vw; }
   .contact h2 > span:nth-child(2) { padding-left: 0; }
   /* Lima menu di layar sempit */
-  .floating-nav .hero-brand { display: none; }
-  .floating-nav { justify-content: center; padding-inline: 0.25rem; }
-  .floating-nav nav, #home .hero-header nav { gap: 0; }
-  .floating-nav .hero-nav-link, #home .hero-header .hero-nav-link { padding-inline: 0.35rem; font-size: 0.72rem; }
-  #home .hero-header { flex-wrap: wrap; height: auto; padding-inline: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ct-spin { animation: none; } .ct-aside a, .ct-form > button { transition: none; } }

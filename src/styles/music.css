@@ -45,8 +45,4 @@
 }
 /* Empat menu di layar sempit */
 @media (max-width: 400px) {
-  .floating-nav .hero-brand { display: none; }
-  .floating-nav { justify-content: center; }
-  #home .hero-header .hero-brand { font-size: 1rem; }
-  .floating-nav .hero-nav-link, #home .hero-header .hero-nav-link { padding-inline: 0.3rem; font-size: 0.72rem; }
 }

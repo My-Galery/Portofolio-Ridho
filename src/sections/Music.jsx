@@ -4,6 +4,7 @@ import { Music2, Pause, Play, Search, SkipBack, SkipForward, Volume2 } from 'luc
 import Media, { assetUrl } from '../components/portfolio/Media.jsx';
 import { musicContent } from '../data/musicContent.js';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
+import { publishNowPlaying } from '../hooks/nowPlaying.js';
 import '../styles/music.css';
 
 const format = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '–:––');
@@ -53,6 +54,8 @@ export default function Music() {
   }, [now.list, now.index, src]);
 
   useEffect(() => { audio.current.volume = volume; }, [volume]);
+
+  useEffect(() => { publishNowPlaying(track, playing); }, [track, playing]);
 
   // Muat durasi semua lagu tanpa memutarnya.
   useEffect(() => {

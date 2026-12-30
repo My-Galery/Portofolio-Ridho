@@ -62,8 +62,4 @@
   .pm-controls { display: none; }
 }
 @media (max-width: 400px) {
-  .floating-nav { padding-inline: 0.75rem; }
-  .floating-nav nav, #home .hero-header nav { gap: 0; }
-  .floating-nav .hero-nav-link, #home .hero-header .hero-nav-link { padding-inline: 0.45rem; font-size: 0.75rem; }
-  #home .hero-header { padding-inline: 0.75rem; }
 }

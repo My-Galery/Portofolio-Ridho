@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { ease } from '../animations/openingVariants.js';
 import { NavMenu } from '../components/navigation/SiteNav.jsx';
+import MusicWidget from '../components/navigation/MusicWidget.jsx';
 import { siteContent } from '../data/siteContent.js';
 import HeroArtwork from '../components/homepage/HeroArtwork.jsx';
 import HeroPlayground from '../components/homepage/HeroPlayground.jsx';
@@ -13,7 +14,7 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
   const reducedMotion = useReducedMotionPreference();
   const mainRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState('');
-  const { home, nav } = siteContent;
+  const { home } = siteContent;
   const { scrollY } = useScroll();
   const scrollTilt = useTransform(scrollY, [0, 700], [0, 28]);
   async function copyName() {
@@ -29,8 +30,9 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
       <motion.header className="hero-header"
         initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : -10 }}
         transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 0.75 : 0, ease }}>
-        <a className="hero-brand" href="#home" aria-label={`${home.fullName}, home`}>{nav.brand}</a>
+        <a className="hero-brand" href="#home" >Portofolio — {home.fullName}</a>
         <NavMenu />
+        <MusicWidget />
       </motion.header>
       <main className="hero-main" ref={mainRef}>
         <HeroPlayground surfaceRef={mainRef} ready={!opening} reducedMotion={reducedMotion} />

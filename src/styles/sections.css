@@ -9,21 +9,12 @@
 #home .hero-type-notes { margin-top: 1.9rem; }
 #home .hero-type-notes span { cursor: default; }
 #home .hero-playground-badge span, #home .hero-playground-spark > span { display: grid; pointer-events: auto; cursor: grab; touch-action: none; }
-#home .hero-header { position: relative; z-index: 5; }
+
 #home .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #home .hero-secondary { font-weight: 700; text-underline-offset: 0.3em; text-decoration: underline; padding-block: 0.75rem; }
 
 /* Navigasi */
-.floating-nav { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; height: 4.25rem; padding-inline: clamp(1.25rem, 5.5vw, 5.5rem); background: #f7f8f4; color: #171a1c; border-bottom: 1px solid #171a1c; }
-.floating-nav nav { display: flex; gap: 0.5rem; }
-.floating-nav .hero-brand { font: 900 1.35rem var(--display-font); }
-.floating-nav .hero-nav-link { text-decoration: none; }
-.floating-nav .hero-nav-link, #home .nav-about > button { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid transparent; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: transparent; cursor: pointer; }
-.floating-nav [aria-current='page'], .floating-nav .nav-about > [data-active='true'], #home .nav-about > [data-active='true'] { background: #c8f169; border-color: #171a1c; }
-.nav-about { position: relative; }
-.nav-about ul { position: absolute; top: calc(100% + 0.4rem); right: 0; z-index: 30; min-width: 11rem; padding: 0.4rem; background: #f7f8f4; color: #171a1c; border: 1px solid #171a1c; box-shadow: 4px 4px 0 #171a1c; }
-.nav-about li a { display: block; padding: 0.75rem; font-weight: 600; }
-.nav-about li a:hover, .nav-about li a[aria-current] { background: #c8f169; }
+
 #introduction, #experience, #education { scroll-margin-top: 4.25rem; }
 
 /* Experience dan Education */
@@ -59,7 +50,6 @@
   .education > ul { padding-bottom: 0; }
   .education > ul > li { padding: 1.5rem; }
   .education > ul > li:nth-child(even) { translate: none; }
-  .floating-nav .hero-brand { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

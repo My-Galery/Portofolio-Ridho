@@ -1,16 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { motion } from 'framer-motion';
+import { BriefcaseBusiness, GraduationCap, House, Images, Mail, Music2, UserRound } from 'lucide-react';
 import { contactContent } from '../../data/contactContent.js';
 import { musicContent } from '../../data/musicContent.js';
 import { siteContent } from '../../data/siteContent.js';
+import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
+import '../../styles/navigation.css';
 
 const sections = ['introduction', 'experience', 'education'];
 const { nav } = siteContent;
+const items = [
+  ['home', nav.home, House],
+  ['introduction', nav.introduction, UserRound],
+  ['experience', nav.experience, BriefcaseBusiness],
+  ['education', nav.education, GraduationCap],
+  ['portfolio', nav.portfolio, Images],
+  ['music', musicContent.navLabel, Music2],
+  ['contact', contactContent.navLabel, Mail],
+];
 
 export function NavMenu() {
-  const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('home');
-  const root = useRef(null);
+  const [dismissed, setDismissed] = useState(false);
+  const reducedMotion = useReducedMotionPreference();
+  const indicator = useId();
 
   useEffect(() => {
     function update() {
@@ -30,53 +43,51 @@ export function NavMenu() {
     }
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const outside = (e) => { if (!root.current.contains(e.target)) setOpen(false); };
-    const escape = (e) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      root.current.querySelector('button').focus();
-    };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', escape);
-    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
-  }, [open]);
-
   return (
-    <nav aria-label="Navigasi utama">
-      <a className="hero-nav-link" href="#home" aria-current={current === 'home' ? 'page' : undefined}>{nav.home}</a>
-      <div className="nav-about" ref={root} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-        <button type="button" className="hero-nav-link" data-active={sections.includes(current)} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {nav.about} <ChevronDown size={16} aria-hidden="true" />
-        </button>
-        {open && (
-          <ul>
-            {sections.map((id) => (
-              <li key={id}><a href={`#${id}`} aria-current={current === id ? 'location' : undefined} onClick={() => setOpen(false)}>{nav[id]}</a></li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <a className="hero-nav-link" href="#portfolio" aria-current={current === 'portfolio' ? 'page' : undefined}>{nav.portfolio}</a>
-      <a className="hero-nav-link" href="#music" aria-current={current === 'music' ? 'page' : undefined}>{musicContent.navLabel}</a>
-      <a className="hero-nav-link" href="#contact" aria-current={current === 'contact' ? 'page' : undefined}>{contactContent.navLabel}</a>
-    </nav>
+    <motion.nav layoutRoot className="dock" aria-label="Navigasi utama" data-dismissed={dismissed}
+      onKeyDown={(e) => { if (e.key === 'Escape') setDismissed(true); }}
+      onPointerLeave={() => setDismissed(false)} onBlur={() => setDismissed(false)}>
+      {items.map(([id, label, Icon]) => {
+        const active = current === id;
+        return (
+          <a key={id} className="dock-link" href={`#${id}`} aria-label={label}
+            aria-current={active ? (id === 'home' ? 'page' : 'location') : undefined}>
+            {active && (
+              <motion.span className="dock-indicator" layoutId={indicator} aria-hidden="true"
+                transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }} />
+            )}
+            <Icon aria-hidden="true" />
+            {active ? <span className="dock-label">{label}</span> : <span className="dock-tip" aria-hidden="true">{label}</span>}
+          </a>
+        );
+      })}
+    </motion.nav>
   );
 }
 
-// Navbar yang muncul setelah header Home terlewati.
+// Dock mengambang muncul setelah dock di Home terlewati, agar tidak tampil ganda.
 export function FloatingNav() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const update = () => setShow(window.scrollY > 110);
+    const update = () => {
+      const dock = document.querySelector('#home .dock');
+      setShow(Boolean(dock) && dock.getBoundingClientRect().bottom <= 0);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
   if (!show) return null;
-  return <div className="floating-nav"><a className="hero-brand" href="#home">{nav.brand}</a><NavMenu /></div>;
+  return <div className="floating-dock"><NavMenu /></div>;
 }

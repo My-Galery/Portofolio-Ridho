@@ -3,7 +3,7 @@ import { Music2 } from 'lucide-react';
 import Media from '../portfolio/Media.jsx';
 import { useNowPlaying } from '../../hooks/nowPlaying.js';
 
-export default function MusicWidget({ tucked }) {
+export default function MusicWidget() {
   const { track, playing } = useNowPlaying();
   const [expanded, setExpanded] = useState(true);
   const title = track?.title;
@@ -19,7 +19,7 @@ export default function MusicWidget({ tucked }) {
     ? `${playing ? 'Now playing' : 'Paused'}: ${track.title}, ${track.artist}. Buka section Music`
     : 'Explore My Music';
   return (
-    <a className="now-widget" href="#music" data-playing={playing} data-expanded={expanded} data-tucked={tucked} aria-label={label}>
+    <a className="now-widget" href="#music" data-playing={playing} data-expanded={expanded} aria-label={label}>
       <span className="now-cover" aria-hidden="true">
         {track ? <Media key={track.cover} path={track.cover} alt="" icon={Music2} /> : <Music2 />}
       </span>

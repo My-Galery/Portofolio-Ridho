@@ -5,7 +5,7 @@
   --blue: #5267ff;
   --coral: #ff9b71;
   color: var(--ink);
-  background: rgb(247 248 244 / 0.64);
+  background: rgb(247 248 244 / 0.82);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgb(23 26 28 / 0.14);
@@ -25,9 +25,11 @@
   translate: -50% 0;
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  background: rgb(247 248 244 / 0.74);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgb(247 248 244 / 0.94);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgb(23 26 28 / 0.16);
+  box-shadow: 0 4px 14px rgb(23 26 28 / 0.14);
   color: #171a1c;
   font: 800 0.7rem / 1.3 Arial, Helvetica, sans-serif;
   letter-spacing: 0.14em;
@@ -155,40 +157,30 @@
   #home .hero-main { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); }
   .now-widget { bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
 }
-/* Tersembunyi sementara saat menimpa konten; tetap bisa dicapai dengan Tab. */
-.site-brand, .site-dock, .now-widget { transition: opacity 180ms ease; }
-:is(.site-brand, .now-widget)[data-tucked='true']:not(:focus-visible),
-.site-dock[data-tucked='true']:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
-.site-dock[data-tucked='true']:not(:has(:focus-visible)) * { pointer-events: none; }
+/* Fokus keyboard dan isian form digulir ke area yang tidak tertutup. */
+#root :is(input, textarea, select, button, a[href]) { scroll-margin-block: 3.5rem 6rem; }
 
-/* Menempel di gutter kanan yang kosong, sehingga tidak menimpa teks maupun input. */
-.dock-handle {
-  position: fixed;
-  z-index: 8;
-  right: env(safe-area-inset-right, 0px);
-  bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
-  width: 20px;
-  height: 64px;
-  padding: 0;
-  border: 1px solid rgb(23 26 28 / 0.25);
-  border-right: 0;
-  border-radius: 10px 0 0 10px;
-  background: #c8f169;
-  color: #171a1c;
-  cursor: pointer;
+/* Keyboard layar mempersempit viewport: hanya saat mengetik, lapisan bawah memberi ruang. */
+@media (max-width: 640px) and (pointer: coarse) {
+  body:has(:is(input:not([type='range']), textarea):focus) :is(.site-dock, .now-widget) { visibility: hidden; }
 }
-.dock-handle span {
-  display: block;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  margin: auto;
-  font: 700 0.62rem / 1 Arial, Helvetica, sans-serif;
+
+/* Layar pendek: chrome lebih ringkas dan konten diberi ruang. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-brand { top: calc(0.25rem + env(safe-area-inset-top, 0px)); padding-block: 0.15rem; }
+  .site-dock, .now-widget { bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px)); }
+  .dock { padding: 2px; }
+  .dock-link { height: 36px; }
+  .now-widget { height: 42px; }
+  #home .hero-main { justify-content: flex-start; padding-top: 2rem; padding-bottom: 3.25rem; gap: 0.5rem; }
+  #home .hero-title { font-size: min(27cqw, 24vh, 11rem); }
+  #home .hero-kicker { margin-bottom: 0.25rem; }
+  #home .hero-type-notes { margin-top: 0.5rem; }
+  .pt .pt-word { font-size: min(23vw, 31svh); }
 }
-.dock-handle:focus-visible { outline: 3px solid #5267ff; }
-.site-dock:has(:focus-visible) ~ .dock-handle { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-chrome, .site-brand, .site-dock, .now-widget { transition: none; }
+  .site-chrome { transition: none; }
   .dock-link svg { transition: none; }
   .dock-link:hover svg { translate: none; }
   .now-bars i { animation: none; transform: scaleY(0.7); }

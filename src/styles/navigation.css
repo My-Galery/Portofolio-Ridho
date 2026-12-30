@@ -185,3 +185,32 @@
   .dock-link:hover svg { translate: none; }
   .now-bars i { animation: none; transform: scaleY(0.7); }
 }
+
+/* Popup pemutar mini: kaca yang sama dengan dock, sampul sebagai fokus. */
+.now-widget { text-align: left; cursor: pointer; font-family: inherit; }
+.np { position: fixed; z-index: 9; right: calc(0.75rem + env(safe-area-inset-right, 0px)); bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); width: min(21rem, 100vw - 1.5rem); max-height: calc(100dvh - 7.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.9rem; color: #171a1c; background: rgb(247 248 244 / 0.94); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); border: 2px solid #171a1c; border-radius: 1.75rem; box-shadow: 6px 6px 0 #171a1c; transform-origin: bottom right; }
+.np-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 800; color: #3447c9; }
+.np-head p[data-error='true'], .np-error { color: #a33a12; }
+.np-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid #171a1c; border-radius: 50%; background: #ff9b71; color: #171a1c; cursor: pointer; }
+.np-close svg { width: 1.1rem; }
+.np-song { display: flex; align-items: center; gap: 1rem; margin-block: 0.5rem 0.75rem; }
+.np-song > div { min-width: 0; overflow-wrap: anywhere; }
+.np-song h2 { font: 900 1.25rem/1.15 var(--display-font); }
+.np-song p { font-size: 0.85rem; margin-top: 0.25rem; }
+.np-art { display: grid; place-items: center; flex: none; width: 6.5rem; height: 6.5rem; overflow: hidden; border: 2px solid #171a1c; border-radius: 1rem; background: #ff9b71; rotate: -4deg; box-shadow: 7px 5px 0 #5267ff; transition: rotate 200ms ease; }
+.np-art[data-playing='true'] { rotate: 2deg; }
+.np-art > * { width: 100%; height: 100%; object-fit: cover; }
+.np-art > svg { width: 2.25rem; }
+.np-error { font-size: 0.8rem; font-weight: 700; }
+.np input { width: 100%; min-height: 2rem; accent-color: #5267ff; }
+.np-times { display: flex; justify-content: space-between; font-size: 0.75rem; }
+.np .mu-controls { width: fit-content; margin: 0.5rem auto 0.9rem; padding-block: 0.6rem 0.8rem; }
+.np .mu-controls button { width: 2.75rem; height: 2.75rem; }
+.np .mu-controls .mu-play { width: 4rem; height: 4rem; }
+.np-go { display: block; color: #171a1c; padding: 0.8rem; text-align: center; font-weight: 800; text-decoration: none; background: #c8f169; border: 2px solid #171a1c; border-radius: 999px; box-shadow: 0 4px 0 #171a1c; }
+.np-go:active { translate: 0 4px; box-shadow: none; }
+.np :is(button, a, input):focus-visible { outline: 3px solid #5267ff; outline-offset: 3px; }
+.np .mu-controls button:focus-visible { outline-color: #f7f8f4; }
+@media (max-width: 899px) { .np { bottom: calc(8rem + env(safe-area-inset-bottom, 0px)); max-height: calc(100dvh - 10rem); } }
+@media (max-height: 500px) { .np { bottom: 3.5rem; max-height: calc(100dvh - 4.5rem); } }
+@media (prefers-reduced-motion: reduce) { .np-art { transition: none; } }

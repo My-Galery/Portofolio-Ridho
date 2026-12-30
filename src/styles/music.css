@@ -34,7 +34,7 @@
 .mu-controls button:enabled:active, .mu-controls .mu-play[data-playing='true']:enabled:active { translate: 0 var(--depth); box-shadow: 0 0 0 #171a1c; transition-duration: 50ms; }
 .mu-controls .mu-play[data-playing='true']:enabled:active { translate: 0 5px; box-shadow: 0 0 0 #171a1c, 0 0 0 5px #ff9b71; }
 .music button:disabled, .music input:disabled { opacity: 0.4; cursor: default; }
-.music .mu-controls button:disabled { opacity: 1; background: #c9cdc4; color: #545a5e; translate: 0 2px; box-shadow: 0 2px 0 #171a1c; }
+.mu-controls button:disabled { opacity: 1; background: #c9cdc4; color: #545a5e; translate: 0 2px; box-shadow: 0 2px 0 #171a1c; cursor: default; }
 .mu-volume { display: flex; align-items: center; gap: 0.75rem; }
 .mu-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 2rem; margin-top: 2rem; align-items: start; }
 .mu-crates { display: grid; gap: 1rem; }

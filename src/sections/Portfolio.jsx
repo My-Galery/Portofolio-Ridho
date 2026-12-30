@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Music2 } from 'lucide-react';
+import { musicContent } from '../data/musicContent.js';
 import GalleryStage from '../components/gallery/GalleryStage.jsx';
 import DetailOverlay from '../components/gallery/DetailOverlay.jsx';
 import { assetUrl } from '../components/portfolio/Media.jsx';
@@ -40,10 +43,21 @@ export default function Portfolio() {
         <p>{content.intro} {labels.hint}</p>
       </header>
 
-      <div className="hg-tabs" style={{ '--tab': tabs.indexOf(tab) }} role="group" aria-label={siteContent.portfolio.title}>
-        {tabs.map((id) => (
-          <button type="button" key={id} aria-pressed={tab === id} onClick={() => { setTab(id); setFilter(''); }}>{labels[id]}</button>
-        ))}
+      <div className="ix">
+        <div className="ix-tabs" role="group" aria-label={siteContent.portfolio.title}>
+          {tabs.map((id) => (
+            <button type="button" key={id} data-kind={id} aria-pressed={tab === id} onClick={() => { setTab(id); setFilter(''); }}>
+              <strong>{String(collections[id].length).padStart(2, '0')}</strong>
+              <span>{labels[id]}</span>
+              {tab === id && <motion.i layoutId="ix-mark" aria-hidden="true" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }} />}
+            </button>
+          ))}
+        </div>
+        <a className="ix-music" href="#music">
+          <span aria-hidden="true"><Music2 /></span>
+          <strong>{musicContent.title}</strong>
+          <small>Buka Music</small>
+        </a>
       </div>
 
       {/* Tinggi baris ini selalu dipesan agar rail tidak bergeser saat pindah kategori. */}

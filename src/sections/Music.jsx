@@ -4,7 +4,7 @@ import { Music2, Pause, Play, Search, SkipBack, SkipForward, Volume2 } from 'luc
 import Media, { assetUrl } from '../components/portfolio/Media.jsx';
 import { musicContent } from '../data/musicContent.js';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
-import { publishNowPlaying } from '../hooks/nowPlaying.js';
+import { bindPlayer, publishDeck, publishNowPlaying } from '../hooks/nowPlaying.js';
 import '../styles/music.css';
 
 const format = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '–:––');
@@ -55,7 +55,20 @@ export default function Music() {
 
   useEffect(() => { audio.current.volume = volume; }, [volume]);
 
-  useEffect(() => { publishNowPlaying(track, playing); }, [track, playing]);
+  // Lagu yang gagal saat diminta putar tetap diumumkan agar popup bisa menjelaskannya.
+  const broken = Boolean(failed[src]);
+  useEffect(() => { publishNowPlaying(track, playing, broken && wantPlay.current); }, [track, playing, broken]);
+
+  const duration = lengths[src] || 0;
+  useEffect(() => {
+    publishDeck({ time, duration, ready, loading, failed: broken, canPrev: queue.length >= 2 || ready, canNext: queue.length >= 2 });
+  }, [time, duration, ready, loading, broken, queue.length]);
+
+  function seek(value) {
+    audio.current.currentTime = value;
+    setTime(value);
+  }
+  useEffect(() => { bindPlayer({ toggle: () => (playing ? pause() : play()), skip, seek }); });
 
   // Muat durasi semua lagu tanpa memutarnya.
   useEffect(() => {
@@ -141,7 +154,7 @@ export default function Music() {
           <h3>{track?.title ?? 'Belum ada lagu'}</h3>
           <p>{track?.artist}</p>
           <input type="range" aria-label="Posisi lagu" aria-valuetext={format(time)} min="0" max={lengths[src] || 0} step="0.1"
-            value={time} disabled={!ready} onChange={(e) => { const v = Number(e.target.value); audio.current.currentTime = v; setTime(v); }} />
+            value={time} disabled={!ready} onChange={(e) => seek(Number(e.target.value))} />
           <div className="mu-times"><span>{format(time)}</span><span>{ready ? format(lengths[src]) : '–:––'}</span></div>
           <div className="mu-controls">
             <button type="button" aria-label="Lagu sebelumnya" disabled={queue.length < 2 && !ready} onClick={() => skip(-1)}><SkipBack aria-hidden="true" /></button>

@@ -63,3 +63,13 @@
 }
 @media (max-width: 400px) {
 }
+
+/* Panel pratinjau senada dengan indeks koleksi: angka besar, panel musik seperti tiket. */
+.pm-stat strong { font-family: var(--display-font); font-weight: 900; font-size: 12cqmin; }
+.pm-projects strong { font-family: var(--display-font); font-size: 19cqmin; line-height: 0.9; }
+.pm-projects, .pm-stat { border-radius: 2rem 2rem 0.4rem 0.4rem; border-bottom: 0.9cqmin solid #f7f8f4; }
+.pm-player { border: 2px dashed #c8f169; }
+@media (max-width: 700px), (max-width: 900px) and (orientation: portrait) {
+  .pm-stat strong { font-size: 10cqw; }
+  .pm-projects strong { font-size: min(14cqw, 7cqh); }
+}

@@ -144,9 +144,9 @@ export default function Music() {
             value={time} disabled={!ready} onChange={(e) => { const v = Number(e.target.value); audio.current.currentTime = v; setTime(v); }} />
           <div className="mu-times"><span>{format(time)}</span><span>{ready ? format(lengths[src]) : '–:––'}</span></div>
           <div className="mu-controls">
-            <button type="button" aria-label="Lagu sebelumnya" disabled={queue.length < 2 && !ready} onClick={() => skip(-1)}><SkipBack /></button>
-            <button type="button" className="mu-play" aria-label={playing ? 'Jeda' : 'Putar'} disabled={!ready} onClick={() => (playing ? pause() : play())}>{playing ? <Pause /> : <Play />}</button>
-            <button type="button" aria-label="Lagu berikutnya" disabled={queue.length < 2} onClick={() => skip(1)}><SkipForward /></button>
+            <button type="button" aria-label="Lagu sebelumnya" disabled={queue.length < 2 && !ready} onClick={() => skip(-1)}><SkipBack aria-hidden="true" /></button>
+            <button type="button" className="mu-play" data-playing={playing} aria-label={playing ? 'Jeda' : 'Putar'} disabled={!ready} onClick={() => (playing ? pause() : play())}><span key={playing ? 'pause' : 'play'} className="mu-icon">{playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</span></button>
+            <button type="button" aria-label="Lagu berikutnya" disabled={queue.length < 2} onClick={() => skip(1)}><SkipForward aria-hidden="true" /></button>
           </div>
           <label className="mu-volume"><Volume2 aria-hidden="true" />
             <input type="range" aria-label="Volume" min="0" max="1" step="0.05" value={volume} onChange={(e) => setVolume(Number(e.target.value))} />

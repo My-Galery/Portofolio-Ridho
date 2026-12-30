@@ -14,10 +14,27 @@
 .mu-status { font-size: 0.85rem; font-weight: 700; color: #ff9b71; }
 .mu-deck input { width: 100%; min-height: 2.5rem; accent-color: #c8f169; }
 .mu-times { display: flex; justify-content: space-between; font-size: 0.8rem; }
-.mu-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-block: 1rem; }
-.mu-controls button { display: grid; place-items: center; width: 3rem; height: 3rem; background: transparent; color: inherit; border-radius: 50%; cursor: pointer; }
-.mu-controls .mu-play { width: 4.5rem; height: 4.5rem; background: #c8f169; color: #171a1c; }
+/* Kontrol pemutar: tiga tombol fisik di atas alas biru, agar outline dan bayangan tinta terbaca di dek gelap. */
+.mu-controls { display: flex; align-self: center; justify-content: center; align-items: center; gap: clamp(0.75rem, 4vw, 1.25rem); max-width: 100%; margin-block: 1rem; padding: 0.8rem 0.7rem 1rem; background: #5267ff; border: 2px solid #171a1c; border-radius: 999px; }
+.mu-controls button { --depth: 4px; display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; padding: 0; background: #f7f8f4; color: #171a1c; border: 2px solid #171a1c; border-radius: 50%; box-shadow: 0 var(--depth) 0 #171a1c; cursor: pointer; touch-action: manipulation; transition: translate 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }
+.mu-controls svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+.mu-controls .mu-play { --depth: 6px; width: 5rem; height: 5rem; background: #c8f169; }
+.mu-play svg { width: 2rem; height: 2rem; }
+.mu-play .lucide-play { translate: 2px 0; }
+.mu-icon { display: grid; animation: mu-icon-in 180ms ease-out; }
+@keyframes mu-icon-in { from { opacity: 0; scale: 0.6; } }
+/* Sedang diputar: tombol terkunci sedikit turun dan diberi cincin coral. */
+.mu-controls .mu-play[data-playing='true'] { translate: 0 2px; box-shadow: 0 3px 0 #171a1c, 0 0 0 5px #ff9b71; }
+.mu-controls button:focus-visible { outline: 3px solid #f7f8f4; outline-offset: 6px; }
+@media (hover: hover) {
+  .mu-controls button:enabled:hover { translate: 0 -2px; box-shadow: 0 calc(var(--depth) + 2px) 0 #171a1c; }
+  .mu-controls button:not(.mu-play):enabled:hover { background: #ff9b71; }
+  .mu-controls .mu-play[data-playing='true']:enabled:hover { translate: 0 0; box-shadow: 0 5px 0 #171a1c, 0 0 0 5px #ff9b71; }
+}
+.mu-controls button:enabled:active, .mu-controls .mu-play[data-playing='true']:enabled:active { translate: 0 var(--depth); box-shadow: 0 0 0 #171a1c; transition-duration: 50ms; }
+.mu-controls .mu-play[data-playing='true']:enabled:active { translate: 0 5px; box-shadow: 0 0 0 #171a1c, 0 0 0 5px #ff9b71; }
 .music button:disabled, .music input:disabled { opacity: 0.4; cursor: default; }
+.music .mu-controls button:disabled { opacity: 1; background: #c9cdc4; color: #545a5e; translate: 0 2px; box-shadow: 0 2px 0 #171a1c; }
 .mu-volume { display: flex; align-items: center; gap: 0.75rem; }
 .mu-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 2rem; margin-top: 2rem; align-items: start; }
 .mu-crates { display: grid; gap: 1rem; }
@@ -45,4 +62,8 @@
 }
 /* Empat menu di layar sempit */
 @media (max-width: 400px) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu-controls button { transition: none; }
+  .mu-icon { animation: none; }
 }

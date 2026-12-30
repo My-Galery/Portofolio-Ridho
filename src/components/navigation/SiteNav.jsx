@@ -1,8 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BriefcaseBusiness, GraduationCap, House, Images, Mail, Music2, UserRound } from 'lucide-react';
+import { BriefcaseBusiness, GraduationCap, House, Images, Mail, UserRound } from 'lucide-react';
 import { contactContent } from '../../data/contactContent.js';
-import { musicContent } from '../../data/musicContent.js';
 import { siteContent } from '../../data/siteContent.js';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
 import MusicWidget from './MusicWidget.jsx';
@@ -16,7 +15,6 @@ const items = [
   ['experience', nav.experience, BriefcaseBusiness],
   ['education', nav.education, GraduationCap],
   ['portfolio', nav.portfolio, Images],
-  ['music', musicContent.navLabel, Music2],
   ['contact', contactContent.navLabel, Mail],
 ];
 
@@ -38,6 +36,7 @@ function NavMenu() {
       const portfolio = document.getElementById('portfolio')?.getBoundingClientRect();
       if ((transition && -transition.top >= (transition.height - window.innerHeight) * 0.66)
         || (portfolio && portfolio.top <= window.innerHeight * 0.4)) next = 'portfolio';
+      // Music diakses lewat widget, jadi di section ini dock tidak menandai item mana pun.
       if (document.getElementById('music')?.getBoundingClientRect().top <= window.innerHeight * 0.4) next = 'music';
       if (document.getElementById('contact')?.getBoundingClientRect().top <= window.innerHeight * 0.4) next = 'contact';
       setCurrent(next);

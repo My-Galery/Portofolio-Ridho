@@ -147,7 +147,7 @@
 @media (min-width: 560px) and (max-width: 899px) {
   .now-widget[data-expanded='false'] { bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
 }
-/* Ponsel: tujuh ikon berbagi lebar penuh; nama tetap tersedia lewat aria-label dan tooltip fokus. */
+/* Ponsel: enam ikon berbagi lebar penuh; nama tetap tersedia lewat aria-label dan tooltip fokus. */
 @media (max-width: 480px) {
   .site-dock { left: 6px; right: 6px; translate: none; }
   .dock { gap: 0; justify-content: space-between; }

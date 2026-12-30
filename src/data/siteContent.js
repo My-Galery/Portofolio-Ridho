@@ -3,12 +3,12 @@
 import { aboutContent } from './aboutContent.js';
 
 export const siteContent = {
-  nav: { brand: 'RIDHO', home: 'Home', about: 'About', introduction: 'Perkenalan', experience: 'Experience', education: 'Education', portfolio: 'Portfolio' },
+  nav: { brand: 'RIDHO', home: 'Home', about: 'About', introduction: 'Perkenalan', experience: 'Experience', education: 'Education', portfolio: 'Portofolio' },
   home: {
     greeting: 'Halo, saya Ridho.',
     name: 'RIDHO',
     fullName: 'Ahmad Ridho Agustian',
-    role: 'PORTFOLIO',
+    role: 'PORTOFOLIO',
     description: 'Siswa SMK jurusan Desain Komunikasi Visual.',
     badges: ['DESIGN', 'CREATIVE'],
     decorativeText: 'DEVELOPMENT',
@@ -64,8 +64,8 @@ export const siteContent = {
     ],
   },
   portfolio: {
-    title: 'Portfolio',
-    words: ['PORT', 'FOLIO'], // tulisan besar pada transisi
+    title: 'Portofolio',
+    words: ['PORTO', 'FOLIO'], // tulisan besar pada transisi
     note: 'Halaman ini masih placeholder untuk menguji transisi.',
     slots: ['Slot proyek 01', 'Slot proyek 02', 'Slot proyek 03'],
   },

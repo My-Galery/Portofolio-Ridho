@@ -5,6 +5,7 @@ import { contactContent } from '../../data/contactContent.js';
 import { musicContent } from '../../data/musicContent.js';
 import { siteContent } from '../../data/siteContent.js';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
+import { useChromeCollision } from '../../hooks/useChromeCollision.js';
 import MusicWidget from './MusicWidget.jsx';
 import '../../styles/navigation.css';
 
@@ -73,13 +74,20 @@ function NavMenu() {
   );
 }
 
-// Satu-satunya lapisan navigasi: identitas di atas, dock di bawah, widget di kanan bawah.
+// Satu-satunya lapisan navigasi. Elemen yang menimpa konten disembunyikan sementara.
 export default function SiteChrome({ ready }) {
+  const { hit, forced, open } = useChromeCollision(ready);
+  const dockTucked = Boolean(hit.dock) && !forced;
   return (
     <div className="site-chrome" data-ready={ready}>
-      <a className="site-brand" href="#home">Portofolio — {nav.brand}</a>
-      <div className="site-dock"><NavMenu /></div>
-      <MusicWidget />
+      <a className="site-brand" href="#home" data-tucked={Boolean(hit.brand)}>Portofolio — {nav.brand}</a>
+      <div className="site-dock" data-tucked={dockTucked}><NavMenu /></div>
+      {dockTucked && (
+        <button type="button" className="dock-handle" onClick={open} aria-label="Tampilkan menu navigasi">
+          <span>Menu</span>
+        </button>
+      )}
+      <MusicWidget tucked={Boolean(hit.widget) && !forced} />
     </div>
   );
 }

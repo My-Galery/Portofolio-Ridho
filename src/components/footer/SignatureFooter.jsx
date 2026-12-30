@@ -54,7 +54,7 @@ export default function SignatureFooter({ inert = false }) {
         </FloatingStickers>
       </div>
       <div className="signature-footer-bottom">
-        <p>© {new Date().getFullYear()} Ridho <span className="footer-divider">/</span> Personal Portfolio</p>
+        <p>© {new Date().getFullYear()} Ridho <span className="footer-divider">/</span> Portofolio Pribadi</p>
         <button type="button" className="back-to-top" onClick={backToTop}>
           Back to Top <ArrowUp size={18} aria-hidden="true" />
         </button>

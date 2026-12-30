@@ -64,7 +64,7 @@ export default function OpeningTypography({ scene, identityRef }) {
           <div className="scene-portfolio">
             <Mask>To My</Mask>
             {scene === 'portfolioFull' && (
-              <Mask className="portfolio-word" custom={{ y: '105%', x: '-3%', fromScale: 0.94 }}>Portfolio.</Mask>
+              <Mask className="portfolio-word" custom={{ y: '105%', x: '-3%', fromScale: 0.94 }}>Portofolio.</Mask>
             )}
           </div>
           </SceneFrame>

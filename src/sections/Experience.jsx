@@ -20,7 +20,7 @@ export default function Experience() {
                 <h3>{item.position}</h3>
                 <p><strong>{item.company}</strong>, {item.location}</p>
                 <p>{item.description}</p>
-                <h4>{responsibilitiesLabel}</h4>
+                <h4>{item.contributionTitle?.trim() || 'Kontribusi'}</h4>
                 <ul>{item.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
               </div>
             </article>

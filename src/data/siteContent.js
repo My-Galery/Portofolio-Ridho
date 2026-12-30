@@ -19,7 +19,6 @@ export const siteContent = {
   experience: {
     title: 'Experience',
     subtitle: '',
-    responsibilitiesLabel: 'Kontribusi',
     items: [
       { 
         logo: '/images/logos/pyx screen.png', 
@@ -29,7 +28,8 @@ export const siteContent = {
         period: '1 Bulan', 
         location: '',
         description: 'Saya diberi kesempatan untuk Magang di perusahaan ini selama 1 bulan.', 
-        responsibilities: ['Input data', ''] 
+        contributionTitle:'Hal yang saya kerjakan',
+        responsibilities: ['Input data', 'Mencatat kode barang'] 
       },
       { 
         logo: '/images/logos/Logo Aqil Solution.png', 
@@ -39,6 +39,7 @@ export const siteContent = {
         period: '8 Bulan', 
         location: '',
         description: 'Saya berkesempatan melaksanakan Praktik Kerja Lapangan (PKL) di perusahaan ini selama 8 bulan.', 
+        contributionTitle:'Hal yang saya kerjakan',
         responsibilities: ['Membuat Desain Feed Instagram', 'Membuat Desain Customer'] 
       },
       { 
@@ -49,6 +50,7 @@ export const siteContent = {
         period: '5 Bulan', 
         location: '',
         description: 'Saya mengikuti program codingcamp dari dicoding x dbs foundation selama 5 bulan.', 
+        contributionTitle:'Hal yang saya pelajari',
         responsibilities: ['Mempelajari Dasar Pemrograman', 'Membuat Website tugas akhir'] 
       },
       { 

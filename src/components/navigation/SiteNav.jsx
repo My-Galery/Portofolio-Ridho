@@ -5,6 +5,7 @@ import { contactContent } from '../../data/contactContent.js';
 import { musicContent } from '../../data/musicContent.js';
 import { siteContent } from '../../data/siteContent.js';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
+import MusicWidget from './MusicWidget.jsx';
 import '../../styles/navigation.css';
 
 const sections = ['introduction', 'experience', 'education'];
@@ -19,7 +20,7 @@ const items = [
   ['contact', contactContent.navLabel, Mail],
 ];
 
-export function NavMenu() {
+function NavMenu() {
   const [current, setCurrent] = useState('home');
   const [dismissed, setDismissed] = useState(false);
   const reducedMotion = useReducedMotionPreference();
@@ -72,22 +73,13 @@ export function NavMenu() {
   );
 }
 
-// Dock mengambang muncul setelah dock di Home terlewati, agar tidak tampil ganda.
-export function FloatingNav() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const update = () => {
-      const dock = document.querySelector('#home .dock');
-      setShow(Boolean(dock) && dock.getBoundingClientRect().bottom <= 0);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
-  if (!show) return null;
-  return <div className="floating-dock"><NavMenu /></div>;
+// Satu-satunya lapisan navigasi: identitas di atas, dock di bawah, widget di kanan bawah.
+export default function SiteChrome({ ready }) {
+  return (
+    <div className="site-chrome" data-ready={ready}>
+      <a className="site-brand" href="#home">Portofolio — {nav.brand}</a>
+      <div className="site-dock"><NavMenu /></div>
+      <MusicWidget />
+    </div>
+  );
 }

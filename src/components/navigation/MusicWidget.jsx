@@ -1,11 +1,25 @@
+import { useEffect, useState } from 'react';
 import { Music2 } from 'lucide-react';
 import Media from '../portfolio/Media.jsx';
 import { useNowPlaying } from '../../hooks/nowPlaying.js';
 
 export default function MusicWidget() {
   const { track, playing } = useNowPlaying();
+  const [expanded, setExpanded] = useState(true);
+  const title = track?.title;
+
+  // Di layar kecil, label tampil sebentar setiap status berubah lalu menciut jadi ikon.
+  useEffect(() => {
+    setExpanded(true);
+    const timer = setTimeout(() => setExpanded(false), 4000);
+    return () => clearTimeout(timer);
+  }, [title, playing]);
+
+  const label = track
+    ? `${playing ? 'Now playing' : 'Paused'}: ${track.title}, ${track.artist}. Buka section Music`
+    : 'Explore My Music';
   return (
-    <a className="now-widget" href="#music" data-playing={playing}>
+    <a className="now-widget" href="#music" data-playing={playing} data-expanded={expanded} aria-label={label}>
       <span className="now-cover" aria-hidden="true">
         {track ? <Media key={track.cover} path={track.cover} alt="" icon={Music2} /> : <Music2 />}
       </span>

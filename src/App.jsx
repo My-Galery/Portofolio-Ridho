@@ -5,7 +5,7 @@ import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
 import Experience from './sections/Experience.jsx';
 import Education from './sections/Education.jsx';
-import { FloatingNav } from './components/navigation/SiteNav.jsx';
+import SiteChrome from './components/navigation/SiteNav.jsx';
 import './styles/sections.css';
 import ScrollTransition from './components/transition/ScrollTransition.jsx';
 import Portfolio from './sections/Portfolio.jsx';
@@ -83,7 +83,7 @@ export default function App({ initialLocation }) {
         <Portfolio />
         <Music />
         <Contact />
-        <FloatingNav />
+        <SiteChrome ready={!opening || morphing} />
         <SignatureFooter inert={opening} />
       </div>
       {opening && (

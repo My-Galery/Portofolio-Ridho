@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { assetUrl } from '../portfolio/Media.jsx';
+import { observeReplay } from '../../hooks/useReplayInView.js';
 import { paint, remove, wake } from './pendulum.js';
 
 export default function HangingSheet({ index, image, title, meta, reduced, onOpen }) {
@@ -22,15 +23,14 @@ export default function HangingSheet({ index, image, title, meta, reduced, onOpe
     paint(b);
     if (reduced) { setShown(true); return; }
 
-    let visible = false, entered = false, timer, previous = scrollY;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (!visible || entered) return;
-      entered = true;
-      setShown(true);
-      timer = setTimeout(() => { b.angle = rest + (index % 2 ? -9 : 9); wake(b); }, 600);
-    }, { threshold: 0.15 });
-    observer.observe(cell.current);
+    let visible = false, timer, previous = scrollY;
+    const stopObserving = observeReplay(cell.current, 0.15, (next) => {
+      if (next === visible) return;
+      visible = next;
+      setShown(next);
+      clearTimeout(timer);
+      if (next) timer = setTimeout(() => { b.angle = rest + (index % 2 ? -9 : 9); wake(b); }, 600);
+    });
     // Scroll memberi sedikit dorongan pada kertas yang terlihat.
     function onScroll() {
       const delta = Math.max(-60, Math.min(60, scrollY - previous));
@@ -42,7 +42,7 @@ export default function HangingSheet({ index, image, title, meta, reduced, onOpe
     addEventListener('scroll', onScroll, { passive: true });
     return () => {
       clearTimeout(timer);
-      observer.disconnect();
+      stopObserving();
       removeEventListener('scroll', onScroll);
       remove(b);
     };

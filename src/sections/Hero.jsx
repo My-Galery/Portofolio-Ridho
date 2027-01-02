@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { observeReplay } from '../hooks/useReplayInView.js';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import { ease } from '../animations/openingVariants.js';
@@ -9,7 +10,26 @@ import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.
 
 export default function Hero({ wordsRef, titleRef, opening, morphing }) {
   const visible = !opening || morphing;
+  // Pemicu replay milik Hero sendiri, terpisah dari Opening: baru berlaku setelah Opening selesai.
+  const heroRef = useRef(null);
+  const [away, setAway] = useState(false);
+  useEffect(() => observeReplay(heroRef.current, 0.15, (inView) => setAway(!inView)), []);
   const reducedMotion = useReducedMotionPreference();
+  const replayHidden = away && !opening && !reducedMotion;
+  const hasLeft = useRef(false);
+  if (replayHidden) hasLeft.current = true;
+  const shown = visible && !replayHidden;
+  // Selama serah terima, timing Opening dipakai apa adanya. Saat replay, jeda dihitung dari elemen pertama (0,85 s).
+  function timing(duration, delay) {
+    if (morphing) return { duration, delay, ease };
+    if (replayHidden || !hasLeft.current) return { duration: 0, delay: 0, ease };
+    return { duration, delay: delay - 0.85, ease };
+  }
+  function wordTiming(i) {
+    if (replayHidden) return { duration: 0 };
+    const replay = hasLeft.current && !morphing;
+    return { duration: reducedMotion ? 0 : 0.35, delay: (morphing || replay) && !reducedMotion ? (replay ? 0.3 : 1.15) + i * 0.04 : 0 };
+  }
   const mainRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState('');
   const { home } = siteContent;
@@ -24,14 +44,14 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
     }
   }
   return (
-    <div className={`hero${!opening ? ' hero-ready' : ''}`} id="home" tabIndex={-1} inert={opening && !morphing ? true : undefined}>
+    <div className={`hero${!opening ? ' hero-ready' : ''}`} id="home" ref={heroRef} data-away={replayHidden || undefined} tabIndex={-1} inert={opening && !morphing ? true : undefined}>
       <main className="hero-main" ref={mainRef}>
         <HeroPlayground surfaceRef={mainRef} ready={!opening} reducedMotion={reducedMotion} />
         <div className="hero-composition">
           <div className="hero-heading-wrap">
             <motion.p className="hero-kicker" initial={false}
-              animate={{ opacity: visible ? 1 : 0 }}
-              transition={{ duration: morphing ? 0.4 : 0, delay: morphing ? 0.95 : 0, ease }}>
+              animate={{ opacity: shown ? 1 : 0 }}
+              transition={timing(0.4, 0.95)}>
               {home.role}
             </motion.p>
             <div className="hero-word-wrap">
@@ -51,27 +71,27 @@ export default function Hero({ wordsRef, titleRef, opening, morphing }) {
             </div>
           </div>
           <motion.div className="hero-artwork-wrap" initial={false}
-            animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.94 }}
-            transition={{ duration: morphing ? 0.6 : 0, delay: morphing ? 0.85 : 0, ease }}>
+            animate={{ opacity: shown ? 1 : 0, scale: shown ? 1 : 0.94 }}
+            transition={timing(0.6, 0.85)}>
             <motion.div style={{ rotate: reducedMotion ? 0 : scrollTilt }}>
               <HeroArtwork ready={!opening} reducedMotion={reducedMotion} />
             </motion.div>
           </motion.div>
         </div>
         <motion.div className="hero-details" initial={false}
-          animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 12 }}
-          transition={{ duration: morphing ? 0.45 : 0, delay: morphing ? 1.15 : 0, ease }}>
+          animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 12 }}
+          transition={timing(0.45, 1.15)}>
           <p>
             {`${home.greeting} ${home.description}`.split(' ').map((word, i) => (
               <motion.span key={i} style={{ display: 'inline-block', marginRight: '0.28em' }} initial={false}
-                animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 10 }}
-                transition={{ duration: reducedMotion ? 0 : 0.35, delay: morphing && !reducedMotion ? 1.15 + i * 0.04 : 0 }}>{word}{' '}</motion.span>
+                animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 10 }}
+                transition={wordTiming(i)}>{word}{' '}</motion.span>
             ))}
           </p>
           <div className="hero-actions">
           <motion.button type="button" className="hero-action" onClick={copyName}
-            initial={false} animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 8 }}
-            transition={{ duration: morphing ? 0.3 : 0, delay: morphing ? 1.5 : 0, ease }}>
+            initial={false} animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 8 }}
+            transition={timing(0.3, 1.5)}>
             {copyStatus === 'copied' ? home.cta.copied : copyStatus === 'failed' ? home.cta.failed : home.cta.primary}
             {copyStatus === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
           </motion.button>

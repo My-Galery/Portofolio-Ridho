@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import Reveal from '../components/Reveal.jsx';
 import { ArrowUpRight, AtSign, Briefcase, Code2, LoaderCircle, Mail } from 'lucide-react';
 import { contactContent as content } from '../data/contactContent.js';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
@@ -17,8 +18,8 @@ export default function Contact() {
   const [status, setStatus] = useState('idle');
   const sending = useRef(false);
 
-  const reveal = (delay = 0) => (reduced ? {} : {
-    initial: { opacity: 0, y: 32 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.5, delay },
+  const reveal = (delay = 0) => ({
+    reduced, amount: 0.2, hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay },
   });
 
   function change(event) {
@@ -77,8 +78,8 @@ export default function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <p className="ct-label">{content.label}</p>
       <h2 id="contact-title" className="display-name">
-        {content.headline.map((line, i) => <motion.span key={line} {...reveal(i * 0.1)}>{line}</motion.span>)}
-        <motion.span className="ct-accent" {...reveal(0.25)}>{content.headlineAccent}</motion.span>
+        {content.headline.map((line, i) => <Reveal as={motion.span} key={line} {...reveal(i * 0.1)}>{line}</Reveal>)}
+        <Reveal as={motion.span} className="ct-accent" {...reveal(0.25)}>{content.headlineAccent}</Reveal>
       </h2>
 
       <div className="ct-layout">
@@ -103,7 +104,7 @@ export default function Contact() {
           )}
         </div>
 
-        <motion.form className="ct-form" onSubmit={submit} noValidate {...reveal(0.1)}>
+        <Reveal as={motion.form} className="ct-form" onSubmit={submit} noValidate {...reveal(0.1)}>
           {field('name', { autoComplete: 'name' })}
           {field('email', { type: 'email', autoComplete: 'email' })}
           {field('subject')}
@@ -122,7 +123,7 @@ export default function Contact() {
               </motion.p>
             )}
           </div>
-        </motion.form>
+        </Reveal>
       </div>
 
       <p className="ct-closing display-name">{content.closing}</p>

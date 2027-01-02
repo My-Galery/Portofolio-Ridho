@@ -1,9 +1,9 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Instagram } from 'lucide-react';
 import { ease } from '../../animations/openingVariants.js';
 import { socialLinks } from '../../data/socialLinks.js';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
+import { useReplayInView } from '../../hooks/useReplayInView.js';
 import FloatingStickers from './FloatingStickers.jsx';
 import './signature-footer.css';
 
@@ -11,8 +11,7 @@ const socialIcons = { Instagram };
 const letters = ['R', 'I', 'D', 'H', 'O'];
 
 export default function SignatureFooter({ inert = false }) {
-  const panelRef = useRef(null);
-  const inView = useInView(panelRef, { amount: 0.15, once: true });
+  const [panelRef, inView] = useReplayInView(0.15);
   const reducedMotion = useReducedMotionPreference();
 
   function backToTop() {
@@ -45,7 +44,7 @@ export default function SignatureFooter({ inert = false }) {
             {letters.map((letter, index) => (
               <span className="signature-letter-mask" key={index} aria-hidden="true">
                 <motion.span variants={{
-                  hidden: { y: '105%', rotate: -4 },
+                  hidden: { y: '105%', rotate: -4, transition: { duration: 0 } },
                   visible: { y: '0%', rotate: 0, transition: { duration: reducedMotion ? 0 : 0.7, ease } },
                 }} className="signature-letter">{letter}</motion.span>
               </span>

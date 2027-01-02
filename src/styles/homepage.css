@@ -297,3 +297,8 @@
   .hero-artwork-wrap:hover .hero-artwork-orbit { transform: none; }
   .hero .hero-action:hover { transform: none; }
 }
+
+/* Selama Hero di luar layar, animasi CSS dilepas agar berjalan dari awal saat kembali. */
+.hero[data-away] .hero-type-notes span, .hero[data-away] .hero-artwork-caption { animation: none; opacity: 0; }
+.hero[data-away] .hero-playground-badge span, .hero[data-away] .hero-playground-spark svg { animation: none; }
+.hero[data-away] .hero-playground, .hero[data-away] .hero-word-underline, .hero[data-away] .hero-title::before { opacity: 0; transition: none; }

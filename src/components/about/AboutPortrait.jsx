@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Reveal from '../Reveal.jsx';
 import { aboutContent, aboutImages } from '../../data/aboutContent.js';
 import { ease } from '../../animations/openingVariants.js';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference.js';
@@ -22,8 +23,8 @@ export default function AboutPortrait() {
   }
 
   return (
-    <motion.figure className="about-figure" initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }}
+    <Reveal as={motion.figure} className="about-figure" reduced={reducedMotion} amount={0.15}
+      hidden={{ opacity: 0, y: 24 }} visible={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.7, ease }}>
       <div className="about-art">
         <CollageBackground />
@@ -35,6 +36,6 @@ export default function AboutPortrait() {
         <span>{canPreview ? (active ? (ironMan ? 'Iron Man' : 'Ilustrasi pop-art') : 'Foto asli') : 'Portrait'}</span>
         <span>{canPreview ? 'Arahkan atau tekan untuk berganti' : 'Tambahkan aset portrait'}</span>
       </figcaption>
-    </motion.figure>
+    </Reveal>
   );
 }

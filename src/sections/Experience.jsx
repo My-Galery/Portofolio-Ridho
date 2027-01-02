@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import Reveal from '../components/Reveal.jsx';
+import TextStage, { group, slide } from '../components/TextStage.jsx';
 import Logo from '../components/archive/Logo.jsx';
 import { siteContent } from '../data/siteContent.js';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference.js';
@@ -9,23 +9,24 @@ export default function Experience() {
   const { title, subtitle, items } = siteContent.experience;
   return (
     <section id="experience" className="archive experience" aria-labelledby="experience-title">
-      <header><h2 id="experience-title" className="display-name">{title}</h2><p>{subtitle}</p></header>
+      <TextStage as={motion.header} reduced={reduced} stagger={0.1}>
+        <motion.h2 id="experience-title" className="display-name" variants={slide}>{title}</motion.h2><motion.p variants={slide}>{subtitle}</motion.p>
+      </TextStage>
       <ol>
         {items.map((item, i) => (
-          <Reveal as={motion.li} key={item.company + item.period} reduced={reduced} amount={0.2}
-            hidden={{ opacity: 0, y: 32 }} visible={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.08 }}>
-            <p className="archive-period">{item.period}</p>
+          <TextStage as={motion.li} key={`${item.company}-${i}`} reduced={reduced} delay={i % 2 * 0.06}>
+            <motion.p className="archive-period" variants={slide}>{item.period}</motion.p>
             <article>
               <Logo item={item} name={item.company} />
               <div>
-                <h3>{item.position}</h3>
-                <p><strong>{item.company}</strong>, {item.location}</p>
-                <p>{item.description}</p>
-                <h4>{item.contributionTitle?.trim() || 'Kontribusi'}</h4>
-                <ul>{item.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
+                <motion.h3 variants={slide}>{item.position}</motion.h3>
+                <motion.p variants={slide}><strong>{item.company}</strong>, {item.location}</motion.p>
+                <motion.p variants={slide}>{item.description}</motion.p>
+                <motion.h4 variants={slide}>{item.contributionTitle?.trim() || 'Kontribusi'}</motion.h4>
+                <motion.ul variants={group}>{item.responsibilities.map((r, j) => <motion.li key={j} variants={slide}>{r}</motion.li>)}</motion.ul>
               </div>
             </article>
-          </Reveal>
+          </TextStage>
         ))}
       </ol>
     </section>

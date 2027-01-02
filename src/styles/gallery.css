@@ -91,32 +91,15 @@ html:has(.hg-dialog[open]) { overflow: hidden; }
 /* Ketebalan: lembar kedua dibuat dari bayangan agar tidak menutupi muka kertas */
 .hg-cell .hg-paper { box-shadow: 4px 4px 0 -1px #e8ebe2, 4px 4px 0 0 #b9beb3, calc(var(--tilt, 0) * -0.5px) 18px 26px -10px rgb(23 26 28 / 0.32); }
 
-/* Indeks koleksi: angka adalah tabnya, tiket Music menutup barisan. */
-.ix { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 1.25rem; align-items: stretch; margin-block: 2.5rem 1.5rem; }
-.ix-tabs { display: grid; grid-template-columns: 1.4fr 1fr 1fr; align-items: end; border-bottom: 3px solid #171a1c; }
-.ix-tabs button { --tone: #c8f169; position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0.75rem clamp(0.5rem, 2vw, 1.5rem) 1.25rem; text-align: left; color: #171a1c; background: transparent; border: 2px solid transparent; border-bottom: 0; border-radius: 1.5rem 1.5rem 0 0; cursor: pointer; transition: background-color 160ms ease, translate 160ms ease; }
+/* Navigasi kategori editorial: tiga kolom setara, garis warna menandai yang aktif. */
+.ix { margin-block: 2.5rem 1.5rem; }
+.ix-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 2px solid #171a1c; }
+.ix-tabs button { --tone: #c8f169; position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 0.35em; min-width: 0; min-height: 3.5rem; padding: 1.1rem 0.15rem 1.4rem; color: #5c6266; background: none; border: 0; cursor: pointer; font: 900 clamp(0.8rem, 3.2vw, 2.75rem)/1 var(--display-font); transition: color 160ms ease; }
 .ix-tabs button[data-kind='projects'] { --tone: #5267ff; }
 .ix-tabs button[data-kind='works'] { --tone: #ff9b71; }
-.ix-tabs strong { font: 900 clamp(3rem, 8vw, 7rem)/0.95 var(--display-font); }
-.ix-tabs button:first-child strong { font-size: clamp(3.5rem, 11vw, 9.5rem); }
-.ix-tabs span { font-weight: 800; font-size: clamp(0.78rem, 1.4vw, 1.05rem); }
-.ix-tabs i { position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.4rem; height: 0.4rem; border-radius: 999px; background: #171a1c; }
-.ix-tabs button[aria-pressed='true'] { background: var(--tone); border-color: #171a1c; }
-.ix-tabs button[data-kind='projects'][aria-pressed='true'] { color: #fff; }
-.ix-tabs button[data-kind='projects'] i { background: #c8f169; }
-@media (hover: hover) { .ix-tabs button:hover { translate: 0 -4px; } .ix-tabs button[aria-pressed='false']:hover { background: #e9ebe4; } .ix-music:hover { rotate: 0deg; translate: 0 -3px; } }
-.ix-tabs button:active { translate: 0 2px; }
-.ix-music { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.35rem; min-width: 0; padding: 1rem; text-align: center; text-decoration: none; color: #f7f8f4; background: #171a1c; border: 2px dashed #c8f169; outline: 6px solid #171a1c; border-radius: 1.25rem; margin: 6px; rotate: 2deg; transition: rotate 160ms ease, translate 160ms ease; }
-.ix-music span { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #c8f169; color: #171a1c; border: 0.45rem double #171a1c; box-shadow: 0 0 0 2px #c8f169; }
-.ix-music strong { font: 900 1.35rem/1.1 var(--display-font); }
-.ix-music small { font-weight: 700; color: #ff9b71; }
-.ix-music:active { translate: 0 2px; }
-.ix-tabs button:focus-visible, .ix-music:focus-visible { outline: 3px solid #5267ff; outline-offset: 3px; }
-@media (max-width: 700px) {
-  .ix { grid-template-columns: minmax(0, 1fr); }
-  .ix-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ix-tabs button:first-child strong, .ix-tabs strong { font-size: 3.25rem; }
-  .ix-music { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; text-align: left; justify-items: start; rotate: 0deg; }
-  .ix-music span { grid-row: span 2; }
-}
-@media (prefers-reduced-motion: reduce) { .ix-tabs button, .ix-music { transition: none; } }
+.ix-tabs sup { font: 800 max(0.65rem, 0.35em)/1 sans-serif; }
+.ix-tabs button[aria-pressed='true'], .ix-tabs button:hover { color: #171a1c; }
+.ix-tabs i { position: absolute; left: 8%; right: 8%; bottom: 0.4rem; height: 0.5rem; border: 2px solid #171a1c; border-radius: 999px; background: var(--tone); }
+.ix-tabs button:active span { translate: 0 2px; }
+.ix-tabs button:focus-visible { outline: 3px solid #5267ff; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .ix-tabs button { transition: none; } }

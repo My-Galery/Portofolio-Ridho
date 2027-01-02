@@ -30,5 +30,6 @@ export const player = {
   toggle: () => controls.toggle?.(),
   skip: (step) => controls.skip?.(step),
   seek: (value) => controls.seek?.(value),
+  select: (index) => controls.select?.(index),
 };
 export const useDeck = () => useSyncExternalStore(subscribe, () => deck);

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Music2, Pause, Play, Search, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import Media, { assetUrl } from '../components/portfolio/Media.jsx';
@@ -23,7 +23,7 @@ export default function Music() {
   const [volume, setVolume] = useState(0.8);
   const [lengths, setLengths] = useState({});
   const [failed, setFailed] = useState({});
-  const queue = playlists[now.list]?.tracks ?? [];
+  const queue = useMemo(() => playlists[now.list]?.tracks ?? [], [now.list]);
   const track = queue[now.index];
   const src = assetUrl(track?.audio);
   const ready = Boolean(src) && !failed[src];
@@ -61,14 +61,14 @@ export default function Music() {
 
   const duration = lengths[src] || 0;
   useEffect(() => {
-    publishDeck({ time, duration, ready, loading, failed: broken, canPrev: queue.length >= 2 || ready, canNext: queue.length >= 2 });
-  }, [time, duration, ready, loading, broken, queue.length]);
+    publishDeck({ track, queue, index: now.index, time, duration, ready, loading, failed: broken, canPrev: queue.length >= 2 || ready, canNext: queue.length >= 2 });
+  }, [time, duration, ready, loading, broken, queue, track, now.index]);
 
   function seek(value) {
     audio.current.currentTime = value;
     setTime(value);
   }
-  useEffect(() => { bindPlayer({ toggle: () => (playing ? pause() : play()), skip, seek }); });
+  useEffect(() => { bindPlayer({ toggle: () => (playing ? pause() : play()), skip, seek, select: (i) => select(now.list, i) }); });
 
   // Muat durasi semua lagu tanpa memutarnya.
   useEffect(() => {

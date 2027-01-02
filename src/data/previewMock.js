@@ -1,7 +1,7 @@
-// Preview transisi. Semua angka dan lagu dibaca dari portfolioContent.js: edit di sana.
+// Preview transisi. Semua angka dibaca dari portfolioContent.js: edit di sana.
 import { portfolioContent } from './portfolioContent.js';
 
-const { projects, certificates, works, music } = portfolioContent;
+const { projects, certificates, works } = portfolioContent;
 
 export const previewMock = {
   projects: { value: String(projects.length), label: 'Projects' },
@@ -10,10 +10,4 @@ export const previewMock = {
     { value: String(works.length), label: 'Karya Pilihan' },
     { value: 'CV', label: 'Curriculum Vitae' },
   ],
-  player: {
-    badge: 'Preview',
-    title: music.heading,
-    artist: music.tracks[0]?.artist ?? 'Playlist masih kosong',
-    tracks: music.tracks.slice(0, 5),
-  },
 };

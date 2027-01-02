@@ -81,6 +81,7 @@ function Stage() {
   const pathFade = useTransform(p, [0, 0.04, 0.06, 0.18, 0.26, 0.6, 0.68, 1], [0, 0, 1, 1, 0.35, 0.35, 0, 0]);
   const scale = useTransform(p, [0, 0.12, 0.24, 0.6, 0.68, 1], [0.25, 0.25, 1, 1, 1.12, 1.12]);
   const browserFade = useTransform(p, [0, 0.12, 0.17, 0.61, 0.68, 1], [0, 0, 1, 1, 0, 0]);
+  const browserShow = useTransform(browserFade, (v) => (v > 0.05 ? 'visible' : 'hidden'));
   const wordFade = useRange(p, 0.65, 0.71, 0, 1);
   const left = useRange(p, 0.65, 0.74, '-30vw', '0vw');
   const right = useRange(p, 0.65, 0.74, '30vw', '0vw');
@@ -89,20 +90,20 @@ function Stage() {
   const [first, second] = siteContent.portfolio.words;
 
   return (
-    <div ref={section} id="portfolio-transition" className="pt" aria-hidden="true">
+    <div ref={section} id="portfolio-transition" className="pt">
       <motion.div className="pt-stage" style={{ backgroundColor: background }}>
-        <motion.span className="pt-line" style={{ scaleY: line, opacity: lineFade }} />
-        <motion.svg className="pt-route" viewBox="0 0 1000 600" preserveAspectRatio="none" style={{ opacity: pathFade }}>
+        <motion.span aria-hidden="true" className="pt-line" style={{ scaleY: line, opacity: lineFade }} />
+        <motion.svg aria-hidden="true" className="pt-route" viewBox="0 0 1000 600" preserveAspectRatio="none" style={{ opacity: pathFade }}>
           <motion.path d="M-40 90H120Q200 90 200 170V440Q200 520 280 520H760Q840 520 840 440V220Q840 140 920 140H1040" style={{ pathLength: path }} />
         </motion.svg>
-        <motion.div className="pt-browser" style={{ scale, opacity: browserFade }}>
+        <motion.div className="pt-browser" style={{ scale, opacity: browserFade, visibility: browserShow }}>
           <PreviewMock p={p} />
         </motion.div>
-        <motion.p className="pt-word display-name" style={{ scale: grow, opacity: wordFade }}>
+        <motion.p aria-hidden="true" className="pt-word display-name" style={{ scale: grow, opacity: wordFade }}>
           <motion.span style={{ x: left }}>{first}</motion.span>
           <motion.span style={{ x: right }}>{second}</motion.span>
         </motion.p>
-        <motion.div className="pt-wipe" style={{ clipPath: wipe }} />
+        <motion.div aria-hidden="true" className="pt-wipe" style={{ clipPath: wipe }} />
       </motion.div>
     </div>
   );
